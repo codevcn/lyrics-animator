@@ -9,27 +9,90 @@
 </div>
 <div id="app">
   <header class="bar">
-    <div class="brand"><span class="mark" aria-hidden="true">字面</span><span class="word">JIZURA</span><span class="tag">lyric motion engine</span><span class="ver">v@VERSION@</span></div>
+    <div class="brand"><span class="mark" aria-hidden="true">字面</span><span class="word">JIZURA</span></div>
     <div class="proj">
+      <button id="btnProjects" type="button" class="proj-switcher-btn" title="プロジェクト一覧・管理" aria-haspopup="dialog">
+        <span class="proj-switcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+        <span class="proj-switcher-tag">プロジェクト:</span>
+        <span class="btn-text proj-switcher-name">プロジェクト</span>
+        <span id="syncIndicator" class="sync-dot synced" title="SQLite に保存済み"></span>
+        <span class="proj-switcher-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
       <input id="songTitle" type="text" placeholder="曲名（タイトルカード・HUDに表示）" aria-label="曲名">
       <input id="songArtist" type="text" placeholder="アーティスト" aria-label="アーティスト">
     </div>
     <button id="btnOmakaseTop" class="primary omk-top" title="スタイル・雰囲気・演出・配色をまるごとランダムに">おまかせ</button>
     <button id="btnMenu" class="ghost menu-btn" aria-expanded="false" aria-controls="appMenu">メニュー</button>
-    <div class="modes" role="group" aria-label="表示モード">
-      <button id="modeMobile" class="mode-mobile" aria-pressed="false" title="スマホ向けの画面（おまかせを上に固定、行はたたんで表示）">スマホ</button>
-      <button id="modeEasy" aria-pressed="false" title="おまかせボタン中心のシンプルな画面">かんたん</button>
-      <button id="modePro" aria-pressed="true" title="すべての設定を表示">詳細</button>
-      <button id="btnTour" class="ghost tour-btn" title="かんたんモードの使い方を案内します" aria-label="使い方の案内">？</button>
-    </div>
-    <div class="acts">
-      <label class="file" title="保存したプロジェクト(.json)を開く">開く<input id="fileProject" type="file" accept=".json,application/json"></label>
-      <button id="btnSave" title="プロジェクトを .json で保存">保存</button>
-      <button id="btnAE" title="After Effects パネル用の構成データを書き出す">AE用に書き出し</button>
-      <button id="btnReset" class="ghost" title="歌詞・曲・設定・履歴をすべて消して、最初の状態に戻します">初期化</button>
-      <button id="btnTerms" class="ghost terms-open" title="出力物の権利とライセンス">利用について</button>
+    <div class="header-right">
+      <div class="modes" role="group" aria-label="表示モード">
+        <button id="modeMobile" class="mode-mobile" aria-pressed="false" title="スマホ向けの画面（おまかせを上に固定、行はたたんで表示）">スマホ</button>
+        <button id="modeEasy" aria-pressed="false" title="おまかせボタン中心のシンプルな画面">かんたん</button>
+        <button id="modePro" aria-pressed="true" title="すべての設定を表示">詳細</button>
+        <button id="btnTour" class="ghost tour-btn" title="かんたんモードの使い方を案内します" aria-label="使い方の案内"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01"/></svg></button>
+      </div>
+      <!-- @LANG_NAV@ -->
+      <button id="btnAppDrawer" type="button" class="ghost app-drawer-btn" title="メニュー" aria-label="メニュー" aria-expanded="false" aria-controls="appDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
     </div>
   </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="appDrawer" class="app-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="メニュー">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="mark" aria-hidden="true">字面</span>
+        <div class="drawer-brand-text">
+          <span class="word">JIZURA</span>
+          <div class="drawer-brand-sub">
+            <span class="tag">lyric motion engine</span>
+            <span class="ver">v@VERSION@</span>
+          </div>
+        </div>
+      </div>
+      <button id="btnCloseDrawer" type="button" class="ghost icon close-btn" title="閉じる" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-group">
+        <div class="drawer-group-title">プロジェクト</div>
+        <button id="btnProjectsDrawer" type="button" class="drawer-item" title="プロジェクト一覧・管理">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+          <span class="drawer-label">プロジェクト一覧</span>
+        </button>
+        <label class="drawer-item file" title="保存したプロジェクト(.json)を開く">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M2 10h20"/></svg></span>
+          <span class="drawer-label">開く（.json）</span>
+          <input id="fileProject" type="file" accept=".json,application/json">
+        </label>
+        <button id="btnSave" type="button" class="drawer-item" title="プロジェクトを .json で保存">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
+          <span class="drawer-label">プロジェクトを保存 (.json)</span>
+        </button>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-group-title">書き出し</div>
+        <button id="btnAE" type="button" class="drawer-item" title="After Effects パネル用の構成データを書き出す">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg></span>
+          <span class="drawer-label">AE用に書き出し</span>
+        </button>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-group-title">設定と情報</div>
+        <button id="btnReset" type="button" class="drawer-item danger" title="歌詞・曲・設定・履歴をすべて消して、最初の状態に戻します">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <span class="drawer-label">初期化</span>
+        </button>
+        <button id="btnTerms" type="button" class="drawer-item terms-open" title="出力物の権利とライセンス">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+          <span class="drawer-label">利用について</span>
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <main class="work">
     <!-- ================= left: lyrics & timing ================= -->
@@ -66,6 +129,8 @@
         <div class="row">
           <label class="file" title="mp3 / wav / m4a など">曲を読み込む<input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac"></label>
           <button id="btnTap" title="曲を再生しながら各行の頭でタップ">タップで同期</button>
+          <button id="btnAiAlign" class="accent small" title="AI で歌詞と曲のタイミングを自動同期します（Modal GPU）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg> <span class="btn-text">AI 同期</span></button>
+          <button id="btnAiConfig" class="ghost small icon-txt" title="AI サーバー設定" aria-label="AI サーバー設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
         <div class="fields pro-only">
           <label class="field">BPM<input id="bpm" type="number" min="0" max="300" step="0.1" placeholder="自動"></label>
@@ -88,14 +153,14 @@
     <section class="col col-stage" aria-label="プレビュー">
       <div class="viewport" id="viewport"><canvas id="view" width="1280" height="720"></canvas><div id="viewMsg" class="overlay-msg" hidden></div><div id="keyBadge" class="key-badge" hidden></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div></div>
       <div class="transport">
-        <button id="btnPlay" class="play" aria-label="再生">▶</button>
+        <button id="btnPlay" class="play" aria-label="再生"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
         <span id="timeNow" class="tc">00:00.00</span><span class="tc muted">/</span><span id="timeDur" class="tc muted">00:00.00</span>
         <input id="scrub" type="range" min="0" max="10000" value="0" aria-label="再生位置">
         <button id="btnLoop" class="ghost small" aria-pressed="true" title="全体を繰り返し">ループ</button>
         <span class="vol"><button id="btnMute" class="ghost small" aria-pressed="false" title="クリックで消音／解除（プレビューだけ。書き出しの音量は変わりません）">音量</button><input id="vol" type="range" min="0" max="100" value="80" aria-label="プレビューの音量"></span>
         <span class="hist-btns">
-          <button id="btnPrev" class="ghost small icon-txt" title="前の案に戻る" aria-label="前の案">◀</button>
-          <button id="btnNext" class="ghost small icon-txt" title="次の案へ進む" aria-label="次の案">▶</button>
+          <button id="btnPrev" class="ghost small icon-txt" title="前の案に戻る" aria-label="前の案"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18l-6-6l6-6"/></svg></button>
+          <button id="btnNext" class="ghost small icon-txt" title="次の案へ進む" aria-label="次の案"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18l6-6l-6-6"/></svg></button>
         </span>
         <button id="btnShuffle" class="accent" title="設定はそのままで構成だけ再抽選（ロックした行は維持）">シャッフル</button>
         <select class="themeSel" aria-label="おまかせのテーマ" title="おまかせのテーマ（選ぶと、その方向の中でおまかせします。必要な部品のスイッチもオンになります）"><option value="">テーマなし</option><option value="lyricpv">文字PV</option><option value="kinetic">キネティック</option><option value="wa">和風</option><option value="horror">ホラー</option><option value="pop">ポップ</option><option value="ballad">バラード</option></select>
@@ -105,8 +170,8 @@
         <span class="tl-hint muted">行の区切り（上の目盛り）はドラッグで動かせます。<span class="kbd">Shift</span> で拍に吸着しない</span>
         <span class="tl-btns">
           <button id="btnUndoEdit" class="ghost small" title="歌詞・タイミングの変更を元に戻す（Ctrl+Z）" disabled>元に戻す</button>
-          <button id="tlOut" class="ghost small icon-txt" title="縮小" aria-label="タイムラインを縮小">−</button>
-          <button id="tlIn" class="ghost small icon-txt" title="拡大（タイムライン上でホイールでも）" aria-label="タイムラインを拡大">＋</button>
+          <button id="tlOut" class="ghost small icon-txt" title="縮小" aria-label="タイムラインを縮小"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M8 11h6"/></svg></button>
+          <button id="tlIn" class="ghost small icon-txt" title="拡大（タイムライン上でホイールでも）" aria-label="タイムラインを拡大"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M11 8v6m-3-3h6"/></svg></button>
           <button id="tlFit" class="ghost small" title="全体を表示">全体</button>
         </span>
       </div>
@@ -117,7 +182,7 @@
           <strong id="cutPickTitle">手法</strong>
           <span class="muted" id="cutPickHint">このカットだけ差し替え</span>
           <button type="button" id="cutPickAuto" class="ghost small">自動</button>
-          <button type="button" id="cutPickClose" class="ghost small" aria-label="閉じる">✕</button>
+          <button type="button" id="cutPickClose" class="ghost small" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
         <div id="cutPickGrid" class="tech-grid checks"></div>
       </div>
@@ -131,9 +196,9 @@
           <label class="theme-row">テーマ<select class="themeSel" aria-label="おまかせのテーマ"><option value="">テーマなし</option><option value="lyricpv">文字PV</option><option value="kinetic">キネティック</option><option value="wa">和風</option><option value="horror">ホラー</option><option value="pop">ポップ</option><option value="ballad">バラード</option></select><small class="muted">選ぶと、その方向の中でおまかせします</small></label>
           <p class="hint">押すたびに、スタイル・雰囲気・動き・配色・構成がまるごと変わります。キーボードの <span class="kbd">R</span> でも実行できます。</p>
           <div class="hist-row">
-            <button id="btnPrev2" class="ghost">◀ 前の案</button>
+            <button id="btnPrev2" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="m15 18l-6-6l6-6"/></svg> <span class="btn-text">前の案</span></button>
             <span id="histPos" class="muted mono"></span>
-            <button id="btnNext2" class="ghost">次の案 ▶</button>
+            <button id="btnNext2" class="ghost"><span class="btn-text">次の案</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="m9 18l6-6l-6-6"/></svg></button>
           </div>
           <div class="pick-sets">
             <label class="check"><input id="eExtra" class="extra-toggle" type="checkbox"><span>追加分の演出も使う<small>最初の公開版のあとに追加した約350の演出・配色セット12・書体6も、おまかせやシャッフルの候補にします（オフのときは最初の公開版の演出だけ）</small></span></label>
@@ -306,3 +371,54 @@
     <div class="terms-foot"><span class="muted mono">© 2026 hakoniwa · MIT</span><button value="close" class="primary" autofocus>閉じる</button></div>
   </form>
 </dialog>
+<dialog id="aiConsentDlg" class="terms" aria-labelledby="aiConsentTitle">
+  <form method="dialog">
+    <h2 id="aiConsentTitle">AI 同期について</h2>
+    <div class="terms-main">
+      <p class="terms-big">AI 同期（Forced Alignment）を行うため、<strong>音声ファイルと歌詞</strong>を設定された AI サーバー（Modal）に送信します。</p>
+      <p class="terms-sub">動画生成や設定の保存など、JIZURA の他の機能はすべて引き続きブラウザ内だけで安全に処理されます。</p>
+    </div>
+    <div class="terms-foot"><span></span><span class="row"><button value="cancel" class="ghost">キャンセル</button><button id="btnConfirmAiConsent" value="confirm" class="primary">続行する</button></span></div>
+  </form>
+</dialog>
+<dialog id="aiConfigDlg" class="terms" aria-labelledby="aiConfigTitle">
+  <form method="dialog">
+    <h2 id="aiConfigTitle">AI サーバー設定</h2>
+    <div class="terms-main" style="text-align:left">
+      <p class="terms-sub" style="margin-bottom:6px">AI サーバー URL（Modal）:</p>
+      <input id="aiApiUrlInput" type="url" style="width:100%;padding:6px 10px;background:var(--raised);border:1px solid var(--line);color:var(--text);border-radius:var(--r);font:12px var(--mono)" placeholder="https://codevoicainay--jizura-forced-alignment-fastapi-app.us-east.modal.run">
+      <p class="terms-sub" style="margin-top:12px;margin-bottom:6px">歌詞の言語（Alignment 言語）:</p>
+      <select id="aiApiLangSelect" style="width:100%;padding:6px 10px;background:var(--raised);border:1px solid var(--line);color:var(--text);border-radius:var(--r)">
+        <option value="auto">自動判定 (Auto)</option>
+        <option value="vi">Tiếng Việt (Vietnamese)</option>
+        <option value="en">English</option>
+        <option value="ja">日本語 (Japanese)</option>
+        <option value="ko">한국어 (Korean)</option>
+        <option value="zh">中文 (Chinese)</option>
+      </select>
+    </div>
+    <div class="terms-foot"><button type="button" id="btnResetAiConfig" class="ghost small">初期値に戻す</button><span class="row"><button value="cancel" class="ghost">閉じる</button><button id="btnSaveAiConfig" value="save" class="primary">保存</button></span></div>
+  </form>
+</dialog>
+<dialog id="projectDlg" class="terms project-modal" aria-labelledby="projectDlgTitle">
+  <form method="dialog">
+    <div class="proj-modal-header">
+      <h2 id="projectDlgTitle"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span> <span class="modal-title-text">プロジェクト管理（SQLite Studio）</span></h2>
+      <button value="close" class="ghost small close-btn" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="proj-modal-toolbar">
+      <input id="projSearchInput" type="search" placeholder="曲名やアーティストを検索..." aria-label="プロジェクト検索">
+      <button type="button" id="btnNewProject" class="primary small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="M5 12h14m-7-7v14"/></svg> <span class="btn-text">新規プロジェクト</span></button>
+      <button type="button" id="btnDupProject" class="ghost small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> <span class="btn-text">複製</span></button>
+    </div>
+    <div id="projectListContainer" class="proj-list-container">
+      <div id="projectListLoading" class="proj-empty muted">読み込み中…</div>
+      <div id="projectListItems" class="proj-list"></div>
+    </div>
+    <div class="terms-foot">
+      <span id="projDbStatus" class="muted small mono">data/jizura.db</span>
+      <button value="close" class="primary">閉じる</button>
+    </div>
+  </form>
+</dialog>
+

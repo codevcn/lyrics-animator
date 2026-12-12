@@ -1,6 +1,8 @@
 """Check a translation module: every English glossary key is translated and no Japanese is left on the page.
 usage: python3 tools/check_i18n.py zh-Hant|zh-Hans|ko|id|vi"""
 import os, re, sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); os.chdir(ROOT)
 from app import english as E, i18n

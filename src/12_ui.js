@@ -7,15 +7,30 @@ if (!document.getElementById('app')) return;          // engine-only pages (test
 const $ = id => document.getElementById(id);
 const LS_KEY = 'jizura.project.v1';
 const HUD_CHARS = '0123456789:./-_()【】・No.LYRICRECUNTITLEDXYlinebpminterlude—─／ ';
-const ICON = {
-  dice: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="5.5" cy="5.5" r="1" fill="currentColor"/><circle cx="10.5" cy="10.5" r="1" fill="currentColor"/><circle cx="10.5" cy="5.5" r="1" fill="currentColor"/><circle cx="5.5" cy="10.5" r="1" fill="currentColor"/></svg>',
-  lock: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>',
-  pen: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z"/><path d="M9.5 4l2.5 2.5"/></svg>',
-  tap: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.2" fill="currentColor"/><circle cx="8" cy="8" r="5.5"/></svg>',
-  range: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3v10M13 3v10"/><path d="M5.5 8h5M8.5 5.5L11 8l-2.5 2.5"/></svg>',
-};
+const ICON = (J.ICON = {
+  dice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></svg>',
+  tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></svg>',
+  range: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12H3m8 6l6-6l-6-6m10-1v14"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18l-6-6l6-6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18l6-6l-6-6"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>',
+  zoomIn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M11 8v6m-3-3h6"/></svg>',
+  zoomOut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M8 11h6"/></svg>',
+  help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01"/></svg>',
+});
 
-const S = { project: null, plan: null, audio: null, renderer: new J.Renderer(), playing: false, t: 0, t0: 0, loop: 'all', loopHold: null, need: true, exporting: null, tap: null, slow: false, lineEls: [], curLine: -2 };
+const S = { project: null, plan: null, audio: null, renderer: new J.Renderer(), playing: false, t: 0, t0: 0, loop: 'all', loopHold: null, need: true, exporting: null, tap: null, slow: false, lineEls: [], curLine: -2, projectId: null, serverOnline: false, saveStatus: 'saved', projectList: [] };
 const LOOP_CYCLE = ['all', 'line', 'cut', false];
 const LOOP_COPY = {
   all:  { ja: 'ループ', en: 'Loop', titleJa: '全体を繰り返し', titleEn: 'Loop the whole piece' },
@@ -70,21 +85,51 @@ function syncLoopBtn() {
 /* WebAudio player (works inside sandboxed pages where blob media may be blocked) */
 const AP = {
   ctx: null, src: null, startAt: 0, base: 0, rate: 1, gain: null, vol: 0.8, muted: false,
+  ensureContext() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  },
   play(buffer, offset, rate = 1) {
-    if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (!buffer) return;
+    this.ensureContext();
     this.stop();
-    if (!this.gain) { this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); this.applyVol(); }
-    const s = this.ctx.createBufferSource(); s.buffer = buffer; s.connect(this.gain);
-    const off = Math.max(0, Math.min(offset, buffer.duration - 0.01));
-    this.rate = rate > 0 ? rate : 1; s.playbackRate.value = this.rate;
-    s.start(0, off); this.src = s; this.startAt = this.ctx.currentTime; this.base = off;
+    if (!this.gain && this.ctx) {
+      this.gain = this.ctx.createGain();
+      this.gain.connect(this.ctx.destination);
+    }
+    this.applyVol();
+    if (!this.ctx) return;
+    const s = this.ctx.createBufferSource();
+    s.buffer = buffer;
+    if (this.gain) s.connect(this.gain);
+    const off = Math.max(0, Math.min(offset, Math.max(0, (buffer.duration || 1) - 0.01)));
+    this.rate = rate > 0 ? rate : 1;
+    s.playbackRate.value = this.rate;
+    s.start(0, off);
+    this.src = s;
+    this.startAt = this.ctx.currentTime;
+    this.base = off;
   },
   stop() { if (this.src) { try { this.src.stop(); } catch (e) {} try { this.src.disconnect(); } catch (e) {} this.src = null; } },
   time() { return this.ctx ? this.base + (this.ctx.currentTime - this.startAt) * this.rate : 0; },
   /* preview volume only (exports keep the original level) */
   setVol(v, muted) { if (v != null) this.vol = Math.max(0, Math.min(1, v)); if (muted != null) this.muted = !!muted; this.applyVol(); },
-  applyVol() { if (!this.gain) return; const v = this.muted ? 0 : this.vol * this.vol; try { this.gain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.015); } catch (e) { this.gain.gain.value = v; } },
+  applyVol() {
+    if (!this.gain || !this.ctx) return;
+    const v = this.muted ? 0 : this.vol * this.vol;
+    try {
+      this.gain.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.gain.gain.setValueAtTime(v, this.ctx.currentTime);
+    } catch (e) {
+      try { this.gain.gain.value = v; } catch (e2) {}
+    }
+  },
 };
 /* プレビュー音量: remembered per browser */
 function initVolume() {
@@ -97,6 +142,26 @@ function initVolume() {
   AP.setVol(v, m); show();
   el.addEventListener('input', () => { AP.setVol(el.value / 100, false); show(); save(); });
   mb.addEventListener('click', () => { AP.setVol(null, !AP.muted); show(); save(); });
+}
+
+function getDemoAudioLabel(bpm) {
+  const isVi = document.documentElement.lang === 'vi' || (typeof J !== 'undefined' && J.lang === 'vi');
+  const isEn = document.documentElement.lang === 'en' || (typeof J !== 'undefined' && J.lang === 'en');
+  if (isVi) return `Nhạc mẫu demo (${bpm || 120} BPM) · Chọn tệp để đổi nhạc`;
+  if (isEn) return `Demo soundtrack (${bpm || 120} BPM) · Choose a file to change song`;
+  return `デモ音源（${bpm || 120} BPM）· ファイルを選択して曲を変更`;
+}
+
+function initDemoAudio() {
+  if (S.audio && !S.audio.isDemo) return;
+  if (!J.createDemoAudio) return;
+  const dur = S.plan && S.plan.duration ? S.plan.duration : 20.62;
+  const bpm = S.project && S.project.timing && S.project.timing.bpm > 0 ? S.project.timing.bpm : 120;
+  S.audio = J.createDemoAudio(dur, bpm);
+  const el = $('audioName');
+  if (el) {
+    el.textContent = getDemoAudioLabel(S.audio ? S.audio.bpm : bpm);
+  }
 }
 
 /* ---------------- project persistence ---------------- */
@@ -148,17 +213,386 @@ function setBadges(d) {
   return (d && d.extra ? '<span class="set-badge ex" title="最初の公開版のあとに追加">追加</span>' : '') + (d && d.wa ? '<span class="set-badge" title="和風の演出">和</span>' : '')
     + (d && d.set && SET_UI[d.set] ? `<span class="set-badge set-${d.set}" title="${SET_UI[d.set].name}">${SET_UI[d.set].badge}</span>` : '');
 }
+function updateSyncIndicator(status) {
+  const el = $('syncIndicator');
+  if (!el) return;
+  el.className = 'sync-dot ' + status;
+  const isVi = document.documentElement.lang === 'vi';
+  if (status === 'synced') {
+    el.title = isVi ? 'Đã lưu vào SQLite' : (isEn() ? 'Saved to SQLite' : 'SQLite に保存済み');
+  } else if (status === 'saving') {
+    el.title = isVi ? 'Đang lưu...' : (isEn() ? 'Saving...' : '保存中…');
+  } else if (status === 'offline') {
+    el.title = isVi ? 'Ngoại tuyến (Trình duyệt)' : (isEn() ? 'Offline (Browser)' : 'オフライン（ブラウザ内）');
+  }
+}
+
+function updateProjHeaderButton() {
+  const btn = $('btnProjects');
+  if (!btn) return;
+  const btnText = btn.querySelector('.btn-text');
+  if (!btnText) return;
+  const isVi = document.documentElement.lang === 'vi';
+  const title = (S.project && (S.project.title || S.project.songTitle) && (S.project.title || S.project.songTitle).trim()) || '';
+  btnText.textContent = title ? (title.length > 20 ? title.slice(0, 18) + '…' : title) : (isVi ? 'Chọn dự án…' : (isEn() ? 'Select…' : '選択…'));
+  if (title) {
+    btn.title = isVi ? `Dự án: "${title}" (Bấm để đổi hoặc quản lý dự án SQLite)` : (isEn() ? `Project: "${title}" (Click to switch or manage)` : `プロジェクト: 「${title}」（クリックで切り替え・管理）`);
+  }
+}
+
 function loadLocal() { try { const s = localStorage.getItem(LS_KEY); if (s) return mergeProject(JSON.parse(s)); } catch (e) {} return mergeProject(null); }
 let saveTimer = 0;
 function autosave() { clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 700); }
-function flushSave() { clearTimeout(saveTimer); try { localStorage.setItem(LS_KEY, JSON.stringify(S.project)); } catch (e) {} }
+function flushSave() {
+  clearTimeout(saveTimer);
+  if (!S.project) return;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S.project)); } catch (e) {}
+
+  if (S.serverOnline && S.projectId) {
+    updateSyncIndicator('saving');
+    const payload = {
+      id: S.projectId,
+      title: S.project.title || '',
+      artist: S.project.artist || '',
+      audio_name: S.project.audioName || '',
+      duration: S.audio ? S.audio.duration : 0,
+      bpm: (S.project.timing && S.project.timing.bpm) || 0,
+      lyrics: S.project.lyrics || '',
+      data: S.project
+    };
+    fetch('/api/projects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(res => {
+      if (res.ok) {
+        updateSyncIndicator('synced');
+      } else {
+        updateSyncIndicator('offline');
+      }
+    }).catch(() => {
+      updateSyncIndicator('offline');
+    });
+  } else {
+    updateSyncIndicator('offline');
+  }
+}
 window.addEventListener('pagehide', () => { if (S.project) flushSave(); });
+
+function openProjectManager() {
+  const dlg = $('projectDlg');
+  if (!dlg) return;
+  if (typeof dlg.showModal === 'function') {
+    if (!dlg.open) dlg.showModal();
+  } else {
+    dlg.setAttribute('open', '');
+  }
+  const searchInput = $('projSearchInput');
+  if (searchInput) searchInput.value = '';
+  loadAndRenderProjects('');
+}
+
+async function loadAndRenderProjects(filter) {
+  const loadingEl = $('projectListLoading');
+  const itemsEl = $('projectListItems');
+  const dbStatusEl = $('projDbStatus');
+  if (loadingEl) loadingEl.hidden = false;
+  if (itemsEl) itemsEl.innerHTML = '';
+
+  const isVi = document.documentElement.lang === 'vi';
+  if (!S.serverOnline) {
+    if (loadingEl) {
+      loadingEl.textContent = isVi ? 'Server cục bộ đang ngoại tuyến. Dữ liệu đang lưu tạm trong trình duyệt.' : (isEn() ? 'Local server is offline. Running in browser offline mode.' : 'ローカルサーバーがオフラインです。ブラウザ内に一時保存されています。');
+      loadingEl.hidden = false;
+    }
+    if (dbStatusEl) dbStatusEl.textContent = isVi ? 'Ngoại tuyến (localStorage)' : 'Offline (localStorage)';
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/projects');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const list = await res.json();
+    S.projectList = list;
+    if (dbStatusEl) dbStatusEl.textContent = `SQLite: data/jizura.db (${list.length} ${isVi ? 'dự án' : (isEn() ? 'projects' : '件')})`;
+    renderProjectList(filter);
+  } catch (err) {
+    if (loadingEl) {
+      loadingEl.textContent = (isVi ? 'Không thể tải danh sách dự án: ' : 'プロジェクト一覧を取得できませんでした: ') + err.message;
+      loadingEl.hidden = false;
+    }
+  }
+}
+
+function renderProjectList(filter) {
+  const loadingEl = $('projectListLoading');
+  const itemsEl = $('projectListItems');
+  if (!itemsEl) return;
+  itemsEl.innerHTML = '';
+
+  const isVi = document.documentElement.lang === 'vi';
+  let list = S.projectList || [];
+  if (filter && filter.trim()) {
+    const q = filter.trim().toLowerCase();
+    list = list.filter(p => (p.title && p.title.toLowerCase().includes(q)) || (p.artist && p.artist.toLowerCase().includes(q)));
+  }
+
+  if (loadingEl) loadingEl.hidden = list.length > 0;
+  if (list.length === 0) {
+    if (loadingEl) {
+      loadingEl.textContent = isVi ? 'Chưa có dự án nào phù hợp.' : (isEn() ? 'No projects found.' : 'プロジェクトが見つかりません。');
+      loadingEl.hidden = false;
+    }
+    return;
+  }
+
+  for (const p of list) {
+    const row = document.createElement('div');
+    row.className = 'proj-item' + (p.id === S.projectId ? ' active' : '');
+
+    const safeTitle = (p.title || (isVi ? 'Chưa đặt tên' : (isEn() ? 'Untitled' : '名称未設定'))).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const safeArtist = (p.artist || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const isActive = p.id === S.projectId;
+    const activeBadge = isActive ? `<span class="proj-badge-active">${isVi ? 'Đang mở' : (isEn() ? 'Active' : '編集中')}</span>` : '';
+    const audioBadge = p.has_audio ? `<span class="proj-badge-audio">${ICON.music} ${isVi ? 'Nhạc' : 'Audio'}</span>` : '';
+    const metaArtist = safeArtist ? `<span>${safeArtist}</span> • ` : '';
+    const updatedStr = p.updated_at ? p.updated_at.split(' ')[0] : '';
+
+    row.innerHTML = `
+      <div class="proj-info" data-id="${p.id}">
+        <div class="proj-title-row">
+          <span class="proj-title">${safeTitle}</span>
+          ${activeBadge}
+          ${audioBadge}
+        </div>
+        <div class="proj-meta">
+          ${metaArtist}
+          <span>${updatedStr}</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <button type="button" class="ghost small btn-switch-proj" data-id="${p.id}" ${isActive ? 'disabled' : ''}>${isVi ? 'Mở' : (isEn() ? 'Open' : '開く')}</button>
+        <button type="button" class="ghost small btn-dup-proj" data-id="${p.id}" title="${isVi ? 'Nhân bản dự án này' : (isEn() ? 'Duplicate' : '複製')}">${ICON.copy}</button>
+        <button type="button" class="ghost small danger btn-del-proj" data-id="${p.id}" title="${isVi ? 'Xóa dự án' : (isEn() ? 'Delete' : '削除')}">${ICON.trash}</button>
+      </div>
+    `;
+
+    const doSwitch = () => { if (p.id !== S.projectId) switchProject(p.id); else { const d = $('projectDlg'); if (d) d.close(); } };
+    row.querySelector('.proj-info').addEventListener('click', doSwitch);
+    row.querySelector('.btn-switch-proj').addEventListener('click', doSwitch);
+
+    row.querySelector('.btn-dup-proj').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      try {
+        const dRes = await fetch(`/api/projects/${encodeURIComponent(p.id)}/duplicate`, { method: 'POST', body: '{}' });
+        if (dRes.ok) {
+          const dData = await dRes.json();
+          toast(isVi ? `Đã nhân bản: ${dData.title}` : `複製しました: ${dData.title}`);
+          await loadAndRenderProjects($('projSearchInput') ? $('projSearchInput').value : '');
+        }
+      } catch (err) {
+        toast((isVi ? 'Nhân bản thất bại: ' : '複製に失敗しました: ') + err.message);
+      }
+    });
+
+    row.querySelector('.btn-del-proj').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const msg = isVi ? `Bạn có chắc muốn xóa dự án "${p.title || 'này'}" không? Không thể hoàn tác.` : `プロジェクト「${p.title || 'これ'}」を削除しますか？ 元に戻すことはできません。`;
+      if (!window.confirm(msg)) return;
+      try {
+        const delRes = await fetch(`/api/projects/${encodeURIComponent(p.id)}`, { method: 'DELETE' });
+        if (delRes.ok) {
+          toast(isVi ? 'Đã xóa dự án.' : 'プロジェクトを削除しました。');
+          if (p.id === S.projectId) {
+            const other = S.projectList.find(x => x.id !== p.id);
+            if (other) {
+              await switchProject(other.id);
+            } else {
+              await createNewProject();
+            }
+          } else {
+            await loadAndRenderProjects($('projSearchInput') ? $('projSearchInput').value : '');
+          }
+        }
+      } catch (err) {
+        toast((isVi ? 'Xóa thất bại: ' : '削除に失敗しました: ') + err.message);
+      }
+    });
+
+    itemsEl.appendChild(row);
+  }
+}
+
+async function switchProject(projectId) {
+  if (S.tap) stopTap();
+  pause();
+
+  const isVi = document.documentElement.lang === 'vi';
+  try {
+    const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data.project) throw new Error('Invalid project data');
+
+    S.projectId = projectId;
+    try { localStorage.setItem('jizura.currentProjectId', projectId); } catch (e) {}
+
+    S.project = mergeProject(data.project);
+    ED.undo = []; ED.redo = []; H.list = []; H.i = -1;
+
+    syncUI();
+    replan();
+    restoreFonts();
+    commit();
+    updateEditBtns();
+    updateProjHeaderButton();
+
+    if (S.project.audioName) {
+      const f = await J.loadSong(S.projectId, S.project.audioName);
+      if (f) {
+        await loadAudioFile(f, true);
+      } else {
+        S.audio = null;
+        initDemoAudio();
+      }
+    } else {
+      S.audio = null;
+      initDemoAudio();
+    }
+
+    const dlg = $('projectDlg');
+    if (dlg && dlg.open) dlg.close();
+
+    toast((isVi ? 'Đã mở dự án: ' : 'プロジェクトを開きました: ') + (S.project.title || 'Untitled'));
+  } catch (err) {
+    toast((isVi ? 'Không thể mở dự án: ' : 'プロジェクトを開けませんでした: ') + err.message);
+  }
+}
+
+async function createNewProject() {
+  const isVi = document.documentElement.lang === 'vi';
+  const newId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'proj_' + Date.now();
+  const def = mergeProject(null);
+  def.title = isVi ? 'Dự án mới' : (isEn() ? 'New Project' : '新規プロジェクト');
+  def.artist = '';
+  def.lyrics = isVi ? 'Tôi vẫn nhớ/màu bình minh\nTiếng nói tan dần vang xa\nNày, còn kịp không?\nKhông thể kết thúc trong trạng thái *trong suốt*!' : '夜明けの色を/覚えてる\n薄れてく声は遠く\nねえ まだ間に合う？\n*透明*のままじゃ終われない';
+  def.audioName = '';
+
+  if (S.serverOnline) {
+    try {
+      const res = await fetch('/api/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: newId,
+          title: def.title,
+          artist: '',
+          audio_name: '',
+          lyrics: def.lyrics,
+          data: def
+        })
+      });
+      if (res.ok) {
+        await switchProject(newId);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  S.projectId = newId;
+  S.project = def;
+  ED.undo = []; ED.redo = []; H.list = []; H.i = -1;
+  S.audio = null;
+  initDemoAudio();
+  syncUI(); replan(); restoreFonts(); commit(); updateEditBtns(); updateProjHeaderButton(); flushSave();
+  const dlg = $('projectDlg');
+  if (dlg && dlg.open) dlg.close();
+  toast(isVi ? 'Đã tạo dự án mới.' : '新規プロジェクトを作成しました。');
+}
+
+async function duplicateCurrentProject() {
+  if (!S.projectId || !S.serverOnline) {
+    const isVi = document.documentElement.lang === 'vi';
+    toast(isVi ? 'Vui lòng chạy server Studio để dùng tính năng nhân bản.' : '複製機能を使うには Studio サーバーを実行してください。');
+    return;
+  }
+  const isVi = document.documentElement.lang === 'vi';
+  try {
+    const res = await fetch(`/api/projects/${encodeURIComponent(S.projectId)}/duplicate`, { method: 'POST', body: '{}' });
+    if (res.ok) {
+      const data = await res.json();
+      toast(isVi ? `Đã nhân bản: ${data.title}` : `複製しました: ${data.title}`);
+      await switchProject(data.id);
+    }
+  } catch (err) {
+    toast((isVi ? 'Nhân bản thất bại: ' : '複製に失敗しました: ') + err.message);
+  }
+}
+
+async function initStudioStorage() {
+  try {
+    const sRes = await fetch('/api/status', { cache: 'no-store' });
+    if (sRes.ok) {
+      const sData = await sRes.json();
+      if (sData.status === 'ok') {
+        S.serverOnline = true;
+        updateSyncIndicator('synced');
+        const pRes = await fetch('/api/projects');
+        if (pRes.ok) {
+          const list = await pRes.json();
+          S.projectList = list;
+          let lastId = null;
+          try { lastId = localStorage.getItem('jizura.currentProjectId'); } catch (e) {}
+          let target = list.find(p => p.id === lastId);
+          if (!target && list.length > 0) target = list[0];
+
+          if (target) {
+            const fRes = await fetch(`/api/projects/${encodeURIComponent(target.id)}`);
+            if (fRes.ok) {
+              const full = await fRes.json();
+              if (full.project) {
+                S.projectId = target.id;
+                try { localStorage.setItem('jizura.currentProjectId', S.projectId); } catch (e) {}
+                S.project = mergeProject(full.project);
+                syncUI();
+                replan();
+                restoreFonts();
+                commit();
+                updateEditBtns();
+                updateProjHeaderButton();
+                if (J.loadSong && S.project.audioName && !S.audio) {
+                  J.loadSong(S.projectId, S.project.audioName).then(f => {
+                    if (f && f.name === S.project.audioName && !S.audio) loadAudioFile(f, true);
+                  });
+                }
+                return;
+              }
+            }
+          } else {
+            S.projectId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'p_' + Date.now();
+            try { localStorage.setItem('jizura.currentProjectId', S.projectId); } catch (e) {}
+            flushSave();
+            updateProjHeaderButton();
+          }
+        }
+      }
+    }
+  } catch (e) {
+    S.serverOnline = false;
+    updateSyncIndicator('offline');
+  }
+}
+
 
 /* ---------------- planning ---------------- */
 function audioLike() {
   const T = S.project.timing;
   if (S.audio) {
     const a = Object.assign({}, S.audio);
+    if (a.isDemo) {
+      a.duration = 0;
+    }
     if (T.bpm > 0) a.beats = J.beatGrid(T.bpm, T.beatOffset || 0, S.audio.duration);
     return a;
   }
@@ -174,6 +608,10 @@ function langNote() {
 }
 function replan() {
   S.plan = J.plan(S.project, audioLike());
+  if (S.audio && S.audio.isDemo && S.plan && S.plan.duration && Math.abs(S.audio.duration - S.plan.duration) > 0.5) {
+    const bpm = S.project && S.project.timing && S.project.timing.bpm > 0 ? S.project.timing.bpm : 120;
+    S.audio = J.createDemoAudio(S.plan.duration, bpm);
+  }
   // lines locked in older projects (seed only): take a snapshot now, so from here on they stay exactly as they are
   for (const [i, o] of Object.entries(S.project.overrides || {})) if (o && o.lock && !Array.isArray(o.lockedCuts)) { const snap = J.lineSnapshot(S.plan, +i); if (snap) o.lockedCuts = snap; }
   langNote();
@@ -289,14 +727,16 @@ function updateTimeUI() {
 // タップ同期の速さ (0.5× / 0.75×): only while tapping — the song's own time is what gets stored
 const playRate = () => (S.tap && S.tap.rate > 0 ? S.tap.rate : 1);
 function play() {
+  AP.ensureContext();
   refreshLoopHold();
+  if (!S.audio) initDemoAudio();
   if (S.audio) AP.play(S.audio.buffer, S.t, playRate());
   else S.t0 = performance.now() - S.t * 1000 / playRate();
-  S.playing = true; $('btnPlay').textContent = '❚❚'; $('btnPlay').setAttribute('aria-label', '一時停止');
+  S.playing = true; $('btnPlay').innerHTML = ICON.pause; $('btnPlay').setAttribute('aria-label', '一時停止');
 }
 function pause() {
   S.playing = false; AP.stop();
-  $('btnPlay').textContent = '▶'; $('btnPlay').setAttribute('aria-label', '再生'); S.need = true;
+  $('btnPlay').innerHTML = ICON.play; $('btnPlay').setAttribute('aria-label', '再生'); S.need = true;
 }
 function seek(t) {
   S.t = J.clamp(t, 0, Math.max(0, S.plan.duration - 1e-3));
@@ -805,6 +1245,261 @@ function saveLrc() {
   const txt = J.lrcText(S.project, S.plan.lines, R ? { from: R.from, to: R.to, t0: r.t0 } : null);
   J.saveFile(baseName() + rangeSuffix() + '.lrc', new Blob([txt], { type: 'text/plain;charset=utf-8' }));
 }
+
+/* ---------------- AI Forced Alignment (Modal GPU) ---------------- */
+const AI_DEFAULT_URL = 'https://codevoicainay--jizura-forced-alignment-fastapi-app.us-east.modal.run';
+const AI_DEFAULT_LANG = 'vi';
+let aiAudioFile = null;
+let aiTriggerAfterLoad = false;
+let aiPendingRun = false;
+
+function getAiModalUrl() {
+  try {
+    const u = localStorage.getItem('jizura.aiApiUrl');
+    if (u && u.trim()) return u.trim().replace(/\/+$/, '');
+  } catch (e) {}
+  return AI_DEFAULT_URL;
+}
+
+function getAiModalLang() {
+  try {
+    const l = localStorage.getItem('jizura.aiApiLang');
+    if (l && l.trim()) return l.trim();
+  } catch (e) {}
+  return AI_DEFAULT_LANG;
+}
+
+function applyAiAlignment(data) {
+  if (S.tap || S.exporting) return 0;
+  const P = S.project;
+  const snap = JSON.parse(edSnap());
+  snap.ov = JSON.parse(JSON.stringify(P.overrides || {}));
+  snap.range = P.exportRange || null;
+  ED.undo.push(JSON.stringify(snap));
+  if (ED.undo.length > 60) ED.undo.shift();
+  ED.redo = [];
+  pause();
+
+  P.timing = P.timing || {};
+  P.timing.lineTimes = P.timing.lineTimes || {};
+  P.overrides = P.overrides || {};
+
+  let matched = 0;
+  const lines = data.lines || [];
+
+  for (let li = 0; li < lines.length; li++) {
+    const item = lines[li];
+    let targetIdx = -1;
+
+    // 1. Stable mapping theo source_line nếu có
+    if (item.source_line != null && S.plan && S.plan.lines) {
+      const targetLine = S.plan.lines.find(x => x.src === item.source_line);
+      if (targetLine) targetIdx = targetLine.index;
+    }
+    // 2. Fallback: match theo index hoặc li
+    if (targetIdx < 0) {
+      const idxCandidate = item.index != null ? item.index : (item.line_idx != null ? item.line_idx : li);
+      if (S.plan && S.plan.lines && idxCandidate < S.plan.lines.length) {
+        targetIdx = idxCandidate;
+      }
+    }
+
+    if (targetIdx < 0) continue;
+
+    if (item.start != null && isFinite(item.start)) {
+      const lineStart = +Number(item.start).toFixed(3);
+      P.timing.lineTimes[targetIdx] = lineStart;
+      matched++;
+
+      // Áp dụng cut times cho các nhát cắt "/"
+      if (Array.isArray(item.cuts) && item.cuts.length > 0) {
+        const curOv = S.project.overrides[targetIdx] || {};
+        const ct = Object.assign({}, curOv.cutTime || {});
+        for (let k = 0; k < item.cuts.length; k++) {
+          const cutObj = item.cuts[k];
+          const cutAbs = (typeof cutObj === 'object' && cutObj !== null) ? cutObj.time : cutObj;
+          if (cutAbs != null && isFinite(cutAbs)) {
+            const cutIdx = k + 1; // 1-indexed trong JIZURA
+            ct[cutIdx] = +Math.max(0, cutAbs - lineStart).toFixed(3);
+          }
+        }
+        if (Object.keys(ct).length) {
+          setOv(targetIdx, { cutTime: ct });
+        }
+      }
+    }
+  }
+
+  replan();
+  flushSave();
+  updateEditBtns();
+  seek(0);
+  return matched;
+}
+
+async function runAiAlignment() {
+  if (S.tap || S.exporting) return;
+  const isVi = (document.documentElement.lang || '').startsWith('vi');
+
+  // 1. Consent check
+  let consent = false;
+  try { consent = localStorage.getItem('jizura.aiConsent') === '1'; } catch (e) {}
+  if (!consent) {
+    aiPendingRun = true;
+    const dlg = $('aiConsentDlg');
+    if (dlg && dlg.showModal) dlg.showModal();
+    return;
+  }
+  aiPendingRun = false;
+
+  // 2. Lyrics check
+  const lyrics = (S.project.lyrics || $('lyrics').value || '').trim();
+  if (!lyrics) {
+    toast(isVi ? 'Vui lòng nhập lời bài hát trước khi bắt nhịp AI' : 'AI 同期の前に歌詞を入力してください');
+    $('lyrics').focus();
+    return;
+  }
+
+  // 3. Audio file resolution
+  let file = aiAudioFile;
+  if (!file && J.loadSong) {
+    try { file = await J.loadSong(S.projectId, S.project.audioName); } catch (e) {}
+    if (file) aiAudioFile = file;
+  }
+
+  if (!file) {
+    toast(isVi ? 'Vui lòng chọn file bài hát để AI bắt nhịp' : 'AI 同期用の曲ファイルを選択してください');
+    aiTriggerAfterLoad = true;
+    const af = $('audioFile');
+    if (af) af.click();
+    return;
+  }
+
+  const btn = $('btnAiAlign');
+  const oldHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `${ICON.zap} <span class="btn-text">${isVi ? 'Đang bắt nhịp...' : 'AI 同期中...'}</span>`;
+  }
+
+  // 4. Cache check (SQLite)
+  let audioHash = null, lyricsHash = null;
+  if (S.serverOnline && J.hashBuffer && J.hashString) {
+    try {
+      const buf = await file.arrayBuffer();
+      audioHash = await J.hashBuffer(buf);
+      lyricsHash = await J.hashString(lyrics.trim());
+      const cRes = await fetch('/api/ai_cache/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ audio_hash: audioHash, lyrics_hash: lyricsHash })
+      });
+      if (cRes.ok) {
+        const cData = await cRes.json();
+        if (cData && cData.found && cData.data) {
+          const matched = applyAiAlignment(cData.data);
+          toast(isVi ? `⚡ Đã nạp nhịp ${matched} câu hát từ bộ nhớ đệm SQLite (0s GPU)!` : `⚡ SQLite キャッシュから ${matched} 行のタイミングを適用しました！`);
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+          }
+          return;
+        }
+      }
+    } catch (cErr) {
+      console.warn('AI cache check error:', cErr);
+    }
+  }
+
+  toast(isVi ? 'Đang gửi âm thanh và lời lên Modal GPU để tách vocal & bắt nhịp...' : '音声を Modal GPU に送信してボーカル分離とタイミング同期を実行中…');
+
+  try {
+    const url = getAiModalUrl();
+    const lang = getAiModalLang();
+    const fd = new FormData();
+    fd.append('audio', file, file.name || 'song.mp3');
+    fd.append('lyrics', lyrics);
+    fd.append('language', lang);
+
+    const res = await fetch(`${url}/align`, {
+      method: 'POST',
+      body: fd,
+    });
+
+    if (!res.ok) {
+      let errDetail = '';
+      try {
+        const errJson = await res.json();
+        errDetail = errJson.detail || JSON.stringify(errJson);
+      } catch (e) {
+        errDetail = await res.text();
+      }
+      throw new Error(errDetail || `HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    if (!data || !data.success) {
+      throw new Error(data && data.detail ? data.detail : 'Phản hồi không hợp lệ từ máy chủ AI');
+    }
+
+    const matched = applyAiAlignment(data);
+
+    // Save to AI cache in SQLite
+    if (S.serverOnline && audioHash && lyricsHash) {
+      try {
+        fetch('/api/ai_cache/store', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ audio_hash: audioHash, lyrics_hash: lyricsHash, data })
+        });
+      } catch (e) {}
+    }
+
+    toast(isVi ? `Đã tự động bắt nhịp ${matched} câu hát bằng AI (Modal GPU)!` : `AI で ${matched} 行のタイミングを自動同期しました`);
+  } catch (err) {
+    console.error('AI Alignment error:', err);
+    toast((isVi ? 'Lỗi AI bắt nhịp: ' : 'AI 同期エラー: ') + (err.message || err));
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = oldHtml;
+    }
+  }
+}
+
+function openAiConfig() {
+  const dlg = $('aiConfigDlg');
+  if (!dlg) return;
+  const inpUrl = $('aiApiUrlInput');
+  const selLang = $('aiApiLangSelect');
+  if (inpUrl) inpUrl.value = getAiModalUrl();
+  if (selLang) selLang.value = getAiModalLang();
+  if (dlg.showModal) dlg.showModal();
+}
+
+function saveAiConfig() {
+  const isVi = (document.documentElement.lang || '').startsWith('vi');
+  const inpUrl = $('aiApiUrlInput');
+  const selLang = $('aiApiLangSelect');
+  try {
+    if (inpUrl && inpUrl.value.trim()) localStorage.setItem('jizura.aiApiUrl', inpUrl.value.trim());
+    if (selLang && selLang.value) localStorage.setItem('jizura.aiApiLang', selLang.value);
+  } catch (e) {}
+  toast(isVi ? 'Đã lưu cài đặt máy chủ AI' : 'AI サーバー設定を保存しました');
+}
+
+function resetAiConfig() {
+  const isVi = (document.documentElement.lang || '').startsWith('vi');
+  const inpUrl = $('aiApiUrlInput');
+  const selLang = $('aiApiLangSelect');
+  if (inpUrl) inpUrl.value = AI_DEFAULT_URL;
+  if (selLang) selLang.value = AI_DEFAULT_LANG;
+  try {
+    localStorage.removeItem('jizura.aiApiUrl');
+    localStorage.removeItem('jizura.aiApiLang');
+  } catch (e) {}
+  toast(isVi ? 'Đã khôi phục cài đặt AI mặc định' : 'AI 設定を初期値に戻しました');
+}
 // 歌詞を消す: lyrics + everything tied to line numbers (times, per-line settings, export range); undoable
 function clearLyrics() {
   if (S.tap || S.exporting) return;
@@ -825,9 +1520,9 @@ async function resetAll() {
   pause();
   audioSeq++;                                  // a song still being analysed must not come back after the reset
   S.project = mergeProject(null); S.project.lyrics = '';
-  S.audio = null; if ($('audioFile')) $('audioFile').value = '';
+  S.audio = null; aiAudioFile = null; if ($('audioFile')) $('audioFile').value = '';
   if (J.forgetSong) await J.forgetSong();
-  $('audioName').textContent = audioNameDefault;
+  initDemoAudio();
   ED.undo = []; ED.redo = []; H.list = []; H.i = -1;
   TL.z = 1; TL.off = 0;
   $('lyrics').value = ''; fontKey = '';
@@ -1587,10 +2282,20 @@ function syncUI() {
   $('lyricLang').value = J.LANG_LABEL[S.project.lang] ? S.project.lang : 'auto'; langNote();
   document.querySelectorAll('.themeSel').forEach(el => { el.value = J.THEMES[S.project.themeId] ? S.project.themeId : ''; });
   renderFontRoles(); renderColors(); renderFx(); renderTech(); syncOut(); drawStyleGrid();
+  updateProjHeaderButton();
 }
 
 /* ---------------- wiring ---------------- */
 function bind() {
+  const btnProj = $('btnProjects');
+  if (btnProj) btnProj.addEventListener('click', openProjectManager);
+  const btnNewProj = $('btnNewProject');
+  if (btnNewProj) btnNewProj.addEventListener('click', createNewProject);
+  const btnDupProj = $('btnDupProject');
+  if (btnDupProj) btnDupProj.addEventListener('click', duplicateCurrentProject);
+  const searchProj = $('projSearchInput');
+  if (searchProj) searchProj.addEventListener('input', e => renderProjectList(e.target.value));
+
   $('lyrics').addEventListener('input', e => { S.project.lyrics = e.target.value; replanSoon(260); });
   $('lyricLang').addEventListener('change', e => {
     remember();
@@ -1598,7 +2303,7 @@ function bind() {
     const l = J.resolveLang(S.project);
     toast((S.project.lang === 'auto' ? '歌詞の言語：自動判定 → ' : '歌詞の言語：') + J.LANG_LABEL[l]);
   });
-  $('songTitle').addEventListener('input', e => { S.project.title = e.target.value; replanSoon(300); });
+  $('songTitle').addEventListener('input', e => { S.project.title = e.target.value; updateProjHeaderButton(); replanSoon(300); });
   $('songArtist').addEventListener('input', e => { S.project.artist = e.target.value; replanSoon(300); });
   $('btnSyntax').addEventListener('click', e => { const s = $('syntax'); s.hidden = !s.hidden; e.target.setAttribute('aria-expanded', String(!s.hidden)); });
   $('bpm').addEventListener('change', e => { S.project.timing.bpm = Math.max(0, parseFloat(e.target.value) || 0); replan(); });
@@ -1606,8 +2311,30 @@ function bind() {
   $('lineScale').addEventListener('change', e => { S.project.timing.lineScale = J.clamp(parseFloat(e.target.value) || 1, 0.3, 4); replan(); });
   $('snap').addEventListener('change', e => { S.project.timing.snap = e.target.checked; replan(); });
   $('btnResetTimes').addEventListener('click', () => { S.project.timing.lineTimes = {}; replan(); });
-  $('audioFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) loadAudioFile(f); });
+  $('audioFile').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) {
+      const ok = await loadAudioFile(f);
+      if (ok && aiTriggerAfterLoad) {
+        aiTriggerAfterLoad = false;
+        runAiAlignment();
+      }
+    }
+  });
   $('btnTap').addEventListener('click', () => (S.tap ? stopTap() : startTap()));
+  const btnAiAlign = $('btnAiAlign');
+  if (btnAiAlign) btnAiAlign.addEventListener('click', runAiAlignment);
+  const btnAiConfig = $('btnAiConfig');
+  if (btnAiConfig) btnAiConfig.addEventListener('click', openAiConfig);
+  const btnSaveAiConfig = $('btnSaveAiConfig');
+  if (btnSaveAiConfig) btnSaveAiConfig.addEventListener('click', saveAiConfig);
+  const btnResetAiConfig = $('btnResetAiConfig');
+  if (btnResetAiConfig) btnResetAiConfig.addEventListener('click', resetAiConfig);
+  const btnConfirmAiConsent = $('btnConfirmAiConsent');
+  if (btnConfirmAiConsent) btnConfirmAiConsent.addEventListener('click', () => {
+    try { localStorage.setItem('jizura.aiConsent', '1'); } catch (e) {}
+    if (aiPendingRun) runAiAlignment();
+  });
   $('tapBtn').addEventListener('click', tapNow);
   $('tapRate').addEventListener('change', () => {
     saveTapOpts();
@@ -1618,7 +2345,7 @@ function bind() {
   });
   $('tapCount').addEventListener('change', () => { saveTapOpts(); $('tapBtn').focus(); });
   $('tapStop').addEventListener('click', () => { pause(); stopTap(); });
-  $('btnPlay').addEventListener('click', () => (S.playing ? pause() : play()));
+  $('btnPlay').addEventListener('click', () => { AP.ensureContext(); (S.playing ? pause() : play()); });
   const cutPickAuto = $('cutPickAuto'), cutPickClose = $('cutPickClose');
   if (cutPickClose) cutPickClose.addEventListener('click', () => { closeCutPick(); updateCutInfo(); });
   if (cutPickAuto) cutPickAuto.addEventListener('click', () => {
@@ -1818,19 +2545,89 @@ function bind() {
     if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !typing && !S.tap) { e.preventDefault(); edGo(e.shiftKey ? 1 : -1); return; }
     if ((e.ctrlKey || e.metaKey) && e.code === 'KeyY' && !typing && !S.tap) { e.preventDefault(); edGo(1); return; }
     if (typing || $('termsDlg').open || $('resetDlg').open) return;
-    if (e.code === 'Space') { e.preventDefault(); S.playing ? pause() : play(); }
+    if (e.code === 'Space') { e.preventDefault(); AP.ensureContext(); (S.playing ? pause() : play()); }
     else if (e.code === 'ArrowRight') seek(S.t + (e.shiftKey ? 1 : 1 / S.plan.fps));
     else if (e.code === 'ArrowLeft') seek(S.t - (e.shiftKey ? 1 : 1 / S.plan.fps));
     else if (e.code === 'KeyR' && !e.metaKey && !e.ctrlKey && !e.altKey && !S.exporting) { e.preventDefault(); omakase(); }
   });
   window.addEventListener('resize', () => { sizeViewport(); drawTimeline(); });
   if (window.ResizeObserver) new ResizeObserver(() => { sizeViewport(); drawTimeline(); }).observe($('viewport'));
+  initAppDrawer();
   bindFollow();
+}
+
+/* ---------------- App Drawer ---------------- */
+function initAppDrawer() {
+  const drawer = $('appDrawer');
+  const backdrop = $('drawerBackdrop');
+  const btnOpen = $('btnAppDrawer');
+  const btnClose = $('btnCloseDrawer');
+  if (!drawer || !btnOpen) return;
+
+  const openDrawer = () => {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    btnOpen.setAttribute('aria-expanded', 'true');
+    if (backdrop) {
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('open'));
+    }
+  };
+
+  const closeDrawer = () => {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    btnOpen.setAttribute('aria-expanded', 'false');
+    if (backdrop) {
+      backdrop.classList.remove('open');
+      setTimeout(() => {
+        if (!drawer.classList.contains('open')) backdrop.hidden = true;
+      }, 260);
+    }
+  };
+
+  btnOpen.addEventListener('click', e => {
+    e.stopPropagation();
+    if (drawer.classList.contains('open')) closeDrawer();
+    else openDrawer();
+  });
+
+  if (btnClose) btnClose.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      e.stopPropagation();
+      closeDrawer();
+    }
+  });
+
+  drawer.querySelectorAll('.drawer-item:not(.file)').forEach(el => {
+    el.addEventListener('click', () => {
+      setTimeout(closeDrawer, 120);
+    });
+  });
+
+  const btnProjDrawer = $('btnProjectsDrawer');
+  if (btnProjDrawer) {
+    btnProjDrawer.addEventListener('click', () => {
+      closeDrawer();
+      openProjectManager();
+    });
+  }
+
+  const fileProjInput = $('fileProject');
+  if (fileProjInput) {
+    fileProjInput.addEventListener('change', () => {
+      closeDrawer();
+    });
+  }
 }
 
 /* song file -> beat analysis (file input, or a host such as the After Effects panel) */
 let audioSeq = 0;
 async function loadAudioFile(f, restored) {
+  if (f && (f instanceof File || f instanceof Blob)) aiAudioFile = f;
   const my = ++audioSeq;                      // only the latest choice may win (an earlier, slower analysis is dropped)
   $('audioName').textContent = '解析中…';
   try {
@@ -1840,9 +2637,10 @@ async function loadAudioFile(f, restored) {
     S.audio = a;
     $('audioName').textContent = `${f.name}（${J.fmtTime(S.audio.duration)}・約${S.audio.bpm}BPM）` + (restored ? '・前回の曲' : '');
     S.project.audioName = f.name;
-    if (!restored && J.saveSong) J.saveSong(f);             // kept in this browser: a reload does not drop the song from exports
+    if (!restored && J.saveSong) J.saveSong(f, S.projectId);             // kept in SQLite Server (or fallback IDB)
     S.project.timing.snap = true;
     syncUI(); replan();
+    if (!restored) flushSave();
     return true;
   } catch (err) { if (my !== audioSeq) return false; $('audioName').textContent = '読み込めませんでした: ' + err.message; S.audio = null; return false; }
 }
@@ -1922,6 +2720,7 @@ async function restoreFonts() {
 function boot() {
   S.project = loadLocal();
   bind(); initVolume(); syncUI(); syncLoopBtn(); replan();
+  initDemoAudio();
   restoreFonts();
   // first visit on a phone: スマホ mode
   let mode = window.matchMedia && window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'easy';
@@ -1935,10 +2734,11 @@ function boot() {
   if (c0) seek(c0.start + Math.min(c0.dur * 0.6, c0.inDur + 0.25));
   requestAnimationFrame(tick);
   // the song used last time (same name as the saved project's) comes back after a reload
-  if (J.loadSong && S.project.audioName) J.loadSong().then(f => { if (f && f.name === S.project.audioName && !S.audio) loadAudioFile(f, true); });
+  if (J.loadSong && S.project.audioName) J.loadSong(S.projectId, S.project.audioName).then(f => { if (f && f.name === S.project.audioName && !S.audio) loadAudioFile(f, true); });
+  initStudioStorage();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 J.ui = S;
 // hooks for hosts that embed the app (the After Effects CEP panel)
-J.uiApi = { toast, replan, syncUI, pause, seek, flushSave, loadAudioFile, restartPreview, exportRange, exportRangeLines };
+J.uiApi = { toast, replan, syncUI, pause, seek, flushSave, loadAudioFile, restartPreview, exportRange, exportRangeLines, applyAiAlignment, runAiAlignment, switchProject, createNewProject, duplicateCurrentProject, openProjectManager };
 })();

@@ -13,6 +13,11 @@
 <link rel="alternate" hreflang="ko" href="https://852wa.github.io/JIZURA/ko/">
 <link rel="alternate" hreflang="id-ID" href="https://852wa.github.io/JIZURA/id/">
 <link rel="alternate" hreflang="vi" href="https://852wa.github.io/JIZURA/vi/">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="JIZURA — 動態歌詞影片製作工具">
 <meta property="og:description" content="在瀏覽器中把歌詞做成動態歌詞影片，並匯出 MP4。">
@@ -52,14 +57,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #app { display: flex; flex-direction: column; min-height: 100%; }
 
 /* ---------- top bar ---------- */
-.bar { display: flex; align-items: center; gap: 16px; padding-block: 10px; padding-inline: 16px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
-.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
-.brand .mark { font: 900 26px/1 var(--brand); letter-spacing: 0.02em; color: var(--text); text-shadow: -2px -1px 0 rgba(22,244,212,0.85), 2px 1px 0 rgba(245,165,12,0.9); }
-.brand .word { font: 600 12px/1 var(--mono); letter-spacing: 0.34em; color: var(--text); }
-.brand .tag { font: 400 11px/1 var(--mono); color: var(--muted); letter-spacing: 0.08em; }
-.brand .ver { font: 400 10px/1 var(--mono); color: var(--muted); opacity: 0.8; margin-left: 6px; letter-spacing: 0.04em; }
-.proj { display: flex; gap: 8px; flex: 1 1 280px; min-width: 0; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 8px; padding-inline: 16px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: nowrap; min-height: 52px; }
+.brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.brand .mark { font: 900 24px/1 var(--brand); letter-spacing: 0.02em; color: var(--text); text-shadow: -2px -1px 0 rgba(22,244,212,0.85), 2px 1px 0 rgba(245,165,12,0.9); }
+.brand .word { font: 700 13px/1 var(--mono); letter-spacing: 0.28em; color: var(--text); }
+.brand .tag, .brand .ver { display: none; } /* Subtitle & version moved into Menu Drawer */
+.proj { display: flex; gap: 8px; flex: 1 1 260px; max-width: 580px; min-width: 0; }
 .proj input { flex: 1 1 0; min-width: 0; }
+.header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; margin-left: auto; }
+.app-drawer-btn { width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line2); border-radius: var(--r); background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s ease; flex-shrink: 0; }
+.app-drawer-btn:hover, .app-drawer-btn[aria-expanded="true"] { background: var(--raised2); border-color: var(--amber); color: var(--amber); }
+.app-drawer-btn svg { width: 18px; height: 18px; display: block; }
 .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .lang-switch { display: inline-flex; align-items: center; gap: 3px; flex: none; font: 500 11px var(--mono); border: 1px solid var(--line2); border-radius: var(--r); padding: 3px; }
 .lang-switch a, .lang-switch span { display: inline-block; padding: 3px 7px; color: var(--muted); text-decoration: none; border-radius: 2px; }
@@ -95,6 +103,9 @@ button.accent:hover { background: rgba(245,165,12,0.1); }
 button[aria-pressed=true] { border-color: var(--cyan); color: var(--cyan); }
 button.icon { padding: 4px 6px; line-height: 0; }
 button.icon svg { width: 15px; height: 15px; }
+.icon-svg { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; flex-shrink: 0; }
+button .icon-svg { margin-right: 4px; }
+#btnNext2 .icon-svg { margin-right: 0; margin-left: 4px; }
 label.file { position: relative; display: inline-flex; align-items: center; gap: 6px; background: var(--raised); border: 1px dashed var(--line2); border-radius: var(--r); padding: 6px 12px; cursor: pointer; }
 label.file:hover { border-color: var(--amber); }
 label.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
@@ -169,7 +180,8 @@ button.tap { font: 700 18px/1 var(--mono); letter-spacing: 0.2em; padding: 16px;
 #btnLoop[aria-pressed="false"] { opacity: 0.55; }
 .transport .tc { font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
 .transport input[type=range] { flex: 1 1 160px; accent-color: var(--amber); }
-button.play { width: 40px; height: 34px; padding: 0; font-size: 14px; }
+button.play { width: 40px; height: 34px; padding: 0; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+button.play svg { width: 16px; height: 16px; display: block; }
 /* timeline controls, export range, line tools */
 .tl-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 4px; flex-wrap: wrap; }
 .tl-hint { font-size: 11px; }
@@ -183,7 +195,38 @@ button.play { width: 40px; height: 34px; padding: 0; font-size: 14px; }
 .ln .txt-edit { width: 100%; padding: 3px 6px; font-size: 13px; }
 .ln .tools .icon[aria-pressed=true] { color: var(--amber); }
 #timeline { width: 100%; height: 76px; display: block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; touch-action: none; }
-.cutinfo { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 26px; flex: none; }
+.cutinfo {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-height: 32px;
+  height: 38px;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line2) transparent;
+  padding: 2px 0 4px;
+}
+.cutinfo::-webkit-scrollbar {
+  height: 3px;
+}
+.cutinfo::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cutinfo::-webkit-scrollbar-thumb {
+  background: var(--line2);
+  border-radius: 2px;
+}
+.cutinfo > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .cutinfo .cut-roll { margin-left: 2px; }
 .chip { font-size: 11px; padding: 2px 8px; border-radius: 2px; border: 1px solid var(--line2); color: var(--text); background: var(--raised); }
 .chip b { font-weight: 500; color: var(--muted); margin-right: 5px; }
@@ -269,7 +312,11 @@ label.check small { display: block; font-size: 11px; color: var(--muted); }
 .modes button[aria-pressed=true] { background: var(--raised2); color: var(--text); box-shadow: inset 0 -2px 0 var(--amber); }
 #app.is-easy .tabs, #app.is-easy .tabpane, #app.is-easy .pro-only { display: none !important; }
 .hist-btns { display: inline-flex; gap: 4px; }
-button.icon-txt { font-size: 10px; min-width: 28px; }
+button.icon-txt { font-size: 10px; min-width: 28px; display: inline-flex; align-items: center; justify-content: center; }
+button.icon-txt svg { width: 13px; height: 13px; display: block; }
+button.tour-btn { display: inline-flex; align-items: center; justify-content: center; }
+button.tour-btn svg { width: 14px; height: 14px; display: block; }
+#cutPickClose svg, button.close-btn svg { width: 14px; height: 14px; display: block; }
 .transport #btnOmakase { letter-spacing: 0.08em; }
 
 .easy { padding: 16px 16px 28px; display: grid; gap: 18px; }
@@ -464,6 +511,417 @@ button.small.primary { padding: 4px 12px; }
 .ln .cuts select.cut-lay { width: 112px; }
 .ln .tools select.lay { width: 112px; }
 
+/* ================= Project Manager & Studio UI ================= */
+.proj-switcher-btn, .proj-manager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  height: 34px;
+  font-size: 13px;
+  border-radius: var(--r);
+  border: 1px solid var(--line2);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.proj-switcher-btn:hover, .proj-manager-btn:hover {
+  background: var(--raised2);
+  border-color: var(--amber);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.proj-switcher-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.proj-switcher-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.proj-switcher-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+.proj-switcher-btn:hover .proj-switcher-tag {
+  color: var(--amber);
+}
+.proj-switcher-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.proj-switcher-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+  margin-left: 1px;
+}
+.proj-switcher-chevron svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+.proj-switcher-btn:hover .proj-switcher-chevron {
+  color: var(--amber);
+  transform: translateY(1px);
+}
+.sync-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.sync-dot.synced {
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+.sync-dot.saving {
+  background: #f59e0b;
+  box-shadow: 0 0 6px #f59e0b;
+  animation: pulse-dot 0.8s infinite alternate;
+}
+.sync-dot.offline {
+  background: #6b7280;
+  box-shadow: none;
+}
+@keyframes pulse-dot {
+  from { opacity: 0.4; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+/* Project Modal Dialog */
+.project-modal {
+  width: 90vw;
+  max-width: 680px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+.project-modal::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(2px);
+}
+.proj-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.proj-modal-header h2 {
+  font-size: 18px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.proj-modal-header h2 .icon {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+.proj-modal-header h2 .icon svg {
+  width: 18px;
+  height: 18px;
+}
+.proj-modal-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.proj-modal-toolbar input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 140px;
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  color: var(--text);
+}
+.proj-list-container {
+  max-height: 380px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--raised);
+  padding: 4px;
+  margin-bottom: 14px;
+}
+.proj-empty {
+  padding: 30px;
+  text-align: center;
+  font-size: 13px;
+}
+.proj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.proj-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--r);
+  background: var(--surface);
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.proj-item:hover {
+  background: var(--raised-hover, #23252b);
+  border-color: var(--line);
+}
+.proj-item.active {
+  border-color: var(--amber);
+  background: rgba(251, 191, 36, 0.08);
+}
+.proj-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+.proj-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.proj-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.proj-badge-active {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--amber);
+  color: #111;
+  font-weight: 700;
+}
+.proj-badge-audio {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.proj-badge-audio svg {
+  width: 12px;
+  height: 12px;
+}
+.proj-meta {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+}
+.proj-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+.proj-actions button svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+/* ================= App Menu Drawer ================= */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.app-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 86vw;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.app-drawer.open {
+  transform: translateX(0);
+}
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.drawer-brand .mark {
+  font: 900 24px/1 var(--brand);
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-shadow: -2px -1px 0 rgba(22, 244, 212, 0.85), 2px 1px 0 rgba(245, 165, 12, 0.9);
+}
+.drawer-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.drawer-brand-text .word {
+  font: 700 13px/1 var(--mono);
+  letter-spacing: 0.25em;
+  color: var(--text);
+}
+.drawer-brand-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 10px/1 var(--mono);
+  color: var(--muted);
+}
+.drawer-brand-sub .tag {
+  letter-spacing: 0.04em;
+}
+.drawer-brand-sub .ver {
+  color: var(--amber);
+  font-weight: 500;
+}
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.drawer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.drawer-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 4px 8px 6px;
+}
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--r);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  position: relative;
+  box-sizing: border-box;
+}
+.drawer-item:hover {
+  background: var(--raised);
+  border-color: var(--line2);
+  color: var(--amber);
+}
+.drawer-item .drawer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+}
+.drawer-item:hover .drawer-icon {
+  color: var(--amber);
+}
+.drawer-item .drawer-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.drawer-item.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+.drawer-item.danger:hover .drawer-icon {
+  color: #ef4444;
+}
+.drawer-item.file input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+
 </style>
 </head>
 <body>
@@ -478,28 +936,90 @@ button.small.primary { padding: 4px 12px; }
 </div>
 <div id="app">
   <header class="bar">
-    <div class="brand"><span class="mark" aria-hidden="true">字面</span><span class="word">JIZURA</span><span class="tag">lyric motion engine</span><span class="ver">v0.10.1</span></div>
+    <div class="brand"><span class="mark" aria-hidden="true">字面</span><span class="word">JIZURA</span></div>
     <div class="proj">
+      <button id="btnProjects" type="button" class="proj-switcher-btn" title="プロジェクト一覧・管理" aria-haspopup="dialog">
+        <span class="proj-switcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+        <span class="proj-switcher-tag">プロジェクト:</span>
+        <span class="btn-text proj-switcher-name">プロジェクト</span>
+        <span id="syncIndicator" class="sync-dot synced" title="SQLite に儲存済み"></span>
+        <span class="proj-switcher-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
       <input id="songTitle" type="text" placeholder="歌名（顯示在標題卡與 HUD）" aria-label="歌名">
       <input id="songArtist" type="text" placeholder="演唱者" aria-label="演唱者">
     </div>
     <button id="btnOmakaseTop" class="primary omk-top" title="隨機決定風格、氛圍、效果與配色">隨機生成一版</button>
     <button id="btnMenu" class="ghost menu-btn" aria-expanded="false" aria-controls="appMenu">選單</button>
-    <div class="modes" role="group" aria-label="顯示模式">
-      <button id="modeMobile" class="mode-mobile" aria-pressed="false" title="手機版面（隨機按鈕固定在上方，句子收合顯示）">手機</button>
-      <button id="modeEasy" aria-pressed="false" title="以「隨機生成」按鈕為主的簡易畫面">簡易</button>
-      <button id="modePro" aria-pressed="true" title="顯示所有設定">進階</button>
-      <button id="btnTour" class="ghost tour-btn" title="簡易模式的使用導覽" aria-label="使用導覽">？</button>
-    </div>
-    <label class="lang-switch"><span class="sr-only">Language</span><select aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="../index.html" lang="ja">日本語</option><option value="../en/index.html" lang="en">English</option><option value="../zh-hant/index.html" lang="zh-Hant" selected>繁體中文</option><option value="../zh-hans/index.html" lang="zh-Hans">简体中文</option><option value="../ko/index.html" lang="ko">한국어</option><option value="../id/index.html" lang="id-ID">Bahasa Indonesia</option><option value="../vi/index.html" lang="vi">Tiếng Việt</option></select></label>
-    <div class="acts">
-      <label class="file" title="開啟已儲存的專案（.json）">開啟<input id="fileProject" type="file" accept=".json,application/json"></label>
-      <button id="btnSave" title="將專案儲存為 .json">儲存</button>
-      <button id="btnAE" title="匯出給 After Effects 面板使用的編排資料">匯出 AE 資料</button>
-      <button id="btnReset" class="ghost" title="清除歌詞、歌曲、設定與歷史，回到最初的狀態">初始化</button>
-      <button id="btnTerms" class="ghost terms-open" title="產出物的權利與授權">使用須知</button>
+    <div class="header-right">
+      <div class="modes" role="group" aria-label="顯示模式">
+        <button id="modeMobile" class="mode-mobile" aria-pressed="false" title="手機版面（隨機按鈕固定在上方，句子收合顯示）">手機</button>
+        <button id="modeEasy" aria-pressed="false" title="以「隨機生成」按鈕為主的簡易畫面">簡易</button>
+        <button id="modePro" aria-pressed="true" title="顯示所有設定">進階</button>
+        <button id="btnTour" class="ghost tour-btn" title="簡易模式的使用導覽" aria-label="使用導覽"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01"/></svg></button>
+      </div>
+      <label class="lang-switch"><span class="sr-only">Language</span><select aria-label="Language" onchange="if(this.value)location.href=this.value"><option value="../index.html" lang="ja">日本語</option><option value="../en/index.html" lang="en">English</option><option value="../zh-hant/index.html" lang="zh-Hant" selected>繁體中文</option><option value="../zh-hans/index.html" lang="zh-Hans">简体中文</option><option value="../ko/index.html" lang="ko">한국어</option><option value="../id/index.html" lang="id-ID">Bahasa Indonesia</option><option value="../vi/index.html" lang="vi">Tiếng Việt</option></select></label>
+      <button id="btnAppDrawer" type="button" class="ghost app-drawer-btn" title="メニュー" aria-label="メニュー" aria-expanded="false" aria-controls="appDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
     </div>
   </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="appDrawer" class="app-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="メニュー">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="mark" aria-hidden="true">字面</span>
+        <div class="drawer-brand-text">
+          <span class="word">JIZURA</span>
+          <div class="drawer-brand-sub">
+            <span class="tag">lyric motion engine</span>
+            <span class="ver">v0.10.1</span>
+          </div>
+        </div>
+      </div>
+      <button id="btnCloseDrawer" type="button" class="ghost icon close-btn" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-group">
+        <div class="drawer-group-title">プロジェクト</div>
+        <button id="btnProjectsDrawer" type="button" class="drawer-item" title="プロジェクト一覧・管理">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+          <span class="drawer-label">プロジェクト一覧</span>
+        </button>
+        <label class="drawer-item file" title="開啟已儲存的專案（.json）">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M2 10h20"/></svg></span>
+          <span class="drawer-label">開啟（.json）</span>
+          <input id="fileProject" type="file" accept=".json,application/json">
+        </label>
+        <button id="btnSave" type="button" class="drawer-item" title="將專案儲存為 .json">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
+          <span class="drawer-label">プロジェクトを儲存 (.json)</span>
+        </button>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-group-title">匯出</div>
+        <button id="btnAE" type="button" class="drawer-item" title="匯出給 After Effects 面板使用的編排資料">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg></span>
+          <span class="drawer-label">匯出 AE 資料</span>
+        </button>
+      </div>
+
+      <div class="drawer-group">
+        <div class="drawer-group-title">設定と情報</div>
+        <button id="btnReset" type="button" class="drawer-item danger" title="歌詞・曲・設定・履歴をすべて消して、最初の状態に戻します">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <span class="drawer-label">初期化</span>
+        </button>
+        <button id="btnTerms" type="button" class="drawer-item terms-open" title="產出物的權利與授權">
+          <span class="drawer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+          <span class="drawer-label">使用須知</span>
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <main class="work">
     <!-- ================= left: lyrics & timing ================= -->
@@ -536,6 +1056,8 @@ button.small.primary { padding: 4px 12px; }
         <div class="row">
           <label class="file" title="mp3 / wav / m4a 等格式">匯入歌曲<input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac"></label>
           <button id="btnTap" title="播放歌曲時，在每一行開頭點一下">點擊對拍</button>
+          <button id="btnAiAlign" class="accent small" title="AI で歌詞と曲のタイミングを自動同期します（Modal GPU）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg> <span class="btn-text">AI 同期</span></button>
+          <button id="btnAiConfig" class="ghost small icon-txt" title="AI サーバー設定" aria-label="AI サーバー設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
         <div class="fields pro-only">
           <label class="field">BPM<input id="bpm" type="number" min="0" max="300" step="0.1" placeholder="自動"></label>
@@ -558,14 +1080,14 @@ button.small.primary { padding: 4px 12px; }
     <section class="col col-stage" aria-label="預覽">
       <div class="viewport" id="viewport"><canvas id="view" width="1280" height="720"></canvas><div id="viewMsg" class="overlay-msg" hidden></div><div id="keyBadge" class="key-badge" hidden></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div></div>
       <div class="transport">
-        <button id="btnPlay" class="play" aria-label="播放">▶</button>
+        <button id="btnPlay" class="play" aria-label="播放"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
         <span id="timeNow" class="tc">00:00.00</span><span class="tc muted">/</span><span id="timeDur" class="tc muted">00:00.00</span>
         <input id="scrub" type="range" min="0" max="10000" value="0" aria-label="播放位置">
         <button id="btnLoop" class="ghost small" aria-pressed="true" title="重複播放整首">循環</button>
         <span class="vol"><button id="btnMute" class="ghost small" aria-pressed="false" title="點一下切換靜音（只影響預覽，不會改變匯出的音量）">音量</button><input id="vol" type="range" min="0" max="100" value="80" aria-label="預覽音量"></span>
         <span class="hist-btns">
-          <button id="btnPrev" class="ghost small icon-txt" title="回到上一個方案" aria-label="上一個方案">◀</button>
-          <button id="btnNext" class="ghost small icon-txt" title="前往下一個方案" aria-label="下一個方案">▶</button>
+          <button id="btnPrev" class="ghost small icon-txt" title="回到上一個方案" aria-label="上一個方案"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18l-6-6l6-6"/></svg></button>
+          <button id="btnNext" class="ghost small icon-txt" title="前往下一個方案" aria-label="下一個方案"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18l6-6l-6-6"/></svg></button>
         </span>
         <button id="btnShuffle" class="accent" title="保留設定，只重新抽選編排（已鎖定的行不變）">重新排列</button>
         <select class="themeSel" aria-label="隨機生成的主題" title="隨機生成的主題（選擇後，會在該方向內隨機生成，並開啟所需的部件開關）"><option value="">不指定主題</option><option value="lyricpv">文字PV</option><option value="kinetic">動態文字</option><option value="wa">和風</option><option value="horror">恐怖</option><option value="pop">流行</option><option value="ballad">抒情</option></select>
@@ -575,8 +1097,8 @@ button.small.primary { padding: 4px 12px; }
         <span class="tl-hint muted">拖曳行的分隔（上方刻度）即可移動。按住 <span class="kbd">Shift</span> 不吸附節拍</span>
         <span class="tl-btns">
           <button id="btnUndoEdit" class="ghost small" title="復原歌詞與時間的變更（Ctrl+Z）" disabled>復原</button>
-          <button id="tlOut" class="ghost small icon-txt" title="縮小" aria-label="縮小時間軸">−</button>
-          <button id="tlIn" class="ghost small icon-txt" title="放大（也可在時間軸上用滾輪）" aria-label="放大時間軸">＋</button>
+          <button id="tlOut" class="ghost small icon-txt" title="縮小" aria-label="縮小時間軸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M8 11h6"/></svg></button>
+          <button id="tlIn" class="ghost small icon-txt" title="放大（也可在時間軸上用滾輪）" aria-label="放大時間軸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M11 8v6m-3-3h6"/></svg></button>
           <button id="tlFit" class="ghost small" title="顯示全曲">全曲</button>
         </span>
       </div>
@@ -587,7 +1109,7 @@ button.small.primary { padding: 4px 12px; }
           <strong id="cutPickTitle">手法</strong>
           <span class="muted" id="cutPickHint">只更換這個鏡頭</span>
           <button type="button" id="cutPickAuto" class="ghost small">自動</button>
-          <button type="button" id="cutPickClose" class="ghost small" aria-label="關閉">✕</button>
+          <button type="button" id="cutPickClose" class="ghost small" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
         <div id="cutPickGrid" class="tech-grid checks"></div>
       </div>
@@ -601,9 +1123,9 @@ button.small.primary { padding: 4px 12px; }
           <label class="theme-row">主題<select class="themeSel" aria-label="隨機生成的主題"><option value="">不指定主題</option><option value="lyricpv">文字PV</option><option value="kinetic">動態文字</option><option value="wa">和風</option><option value="horror">恐怖</option><option value="pop">流行</option><option value="ballad">抒情</option></select><small class="muted">選擇後，會在該方向內隨機生成</small></label>
           <p class="hint">每按一次，風格、氛圍、動態、配色與編排都會整組換新。也可以按鍵盤的 <span class="kbd">R</span> 執行。</p>
           <div class="hist-row">
-            <button id="btnPrev2" class="ghost">◀ 上一個方案</button>
+            <button id="btnPrev2" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="m15 18l-6-6l6-6"/></svg> <span class="btn-text">上一個方案</span></button>
             <span id="histPos" class="muted mono"></span>
-            <button id="btnNext2" class="ghost">下一個方案 ▶</button>
+            <button id="btnNext2" class="ghost"><span class="btn-text">下一個方案</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="m9 18l6-6l-6-6"/></svg></button>
           </div>
           <div class="pick-sets">
             <label class="check"><input id="eExtra" class="extra-toggle" type="checkbox"><span>也使用新增的效果<small>首次公開版之後新增的約 350 種效果、12 種風格與 6 款字型，也列入隨機生成與重新排列的候選（關閉時只用首次公開版的效果）</small></span></label>
@@ -776,6 +1298,57 @@ button.small.primary { padding: 4px 12px; }
     <div class="terms-foot"><span class="muted mono">© 2026 hakoniwa · MIT</span><button value="close" class="primary" autofocus>關閉</button></div>
   </form>
 </dialog>
+<dialog id="aiConsentDlg" class="terms" aria-labelledby="aiConsentTitle">
+  <form method="dialog">
+    <h2 id="aiConsentTitle">AI 同期について</h2>
+    <div class="terms-main">
+      <p class="terms-big">AI 同期（Forced Alignment）を行うため、<strong>音声ファイルと歌詞</strong>を設定された AI サーバー（Modal）に送信します。</p>
+      <p class="terms-sub">動画生成や設定の儲存など、JIZURA の他の機能はすべて引き続きブラウザ内だけで安全に処理されます。</p>
+    </div>
+    <div class="terms-foot"><span></span><span class="row"><button value="cancel" class="ghost">キャンセル</button><button id="btnConfirmAiConsent" value="confirm" class="primary">続行する</button></span></div>
+  </form>
+</dialog>
+<dialog id="aiConfigDlg" class="terms" aria-labelledby="aiConfigTitle">
+  <form method="dialog">
+    <h2 id="aiConfigTitle">AI サーバー設定</h2>
+    <div class="terms-main" style="text-align:left">
+      <p class="terms-sub" style="margin-bottom:6px">AI サーバー URL（Modal）:</p>
+      <input id="aiApiUrlInput" type="url" style="width:100%;padding:6px 10px;background:var(--raised);border:1px solid var(--line);color:var(--text);border-radius:var(--r);font:12px var(--mono)" placeholder="https://codevoicainay--jizura-forced-alignment-fastapi-app.us-east.modal.run">
+      <p class="terms-sub" style="margin-top:12px;margin-bottom:6px">歌詞語言（Alignment 言語）:</p>
+      <select id="aiApiLangSelect" style="width:100%;padding:6px 10px;background:var(--raised);border:1px solid var(--line);color:var(--text);border-radius:var(--r)">
+        <option value="auto">自動判定 (Auto)</option>
+        <option value="vi">Tiếng Việt (Vietnamese)</option>
+        <option value="en">English</option>
+        <option value="ja">日本語 (Japanese)</option>
+        <option value="ko">한국어 (Korean)</option>
+        <option value="zh">中文 (Chinese)</option>
+      </select>
+    </div>
+    <div class="terms-foot"><button type="button" id="btnResetAiConfig" class="ghost small">初期値に戻す</button><span class="row"><button value="cancel" class="ghost">關閉</button><button id="btnSaveAiConfig" value="save" class="primary">儲存</button></span></div>
+  </form>
+</dialog>
+<dialog id="projectDlg" class="terms project-modal" aria-labelledby="projectDlgTitle">
+  <form method="dialog">
+    <div class="proj-modal-header">
+      <h2 id="projectDlgTitle"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span> <span class="modal-title-text">プロジェクト管理（SQLite Studio）</span></h2>
+      <button value="close" class="ghost small close-btn" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="proj-modal-toolbar">
+      <input id="projSearchInput" type="search" placeholder="歌名や演唱者を検索..." aria-label="プロジェクト検索">
+      <button type="button" id="btnNewProject" class="primary small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><path d="M5 12h14m-7-7v14"/></svg> <span class="btn-text">新規プロジェクト</span></button>
+      <button type="button" id="btnDupProject" class="ghost small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-svg"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> <span class="btn-text">複製</span></button>
+    </div>
+    <div id="projectListContainer" class="proj-list-container">
+      <div id="projectListLoading" class="proj-empty muted">読み込み中…</div>
+      <div id="projectListItems" class="proj-list"></div>
+    </div>
+    <div class="terms-foot">
+      <span id="projDbStatus" class="muted small mono">data/jizura.db</span>
+      <button value="close" class="primary">關閉</button>
+    </div>
+  </form>
+</dialog>
+
 
 <script>
 /*! mp4-muxer v5.2.2 | MIT License | (c) 2023 Vanilagy | see THIRD_PARTY_NOTICES.md */
@@ -5241,7 +5814,7 @@ J.audioWav = (buffer, duration, offset = 0) => {
   return new Blob([ab], { type: 'audio/wav' });
 };
 
-/* the last song, kept in this browser (IndexedDB) so a reload does not silently drop the audio from exports */
+/* the last song, kept in SQLite Server (or fallback IndexedDB) so a reload does not silently drop the audio from exports */
 const IDB = { db: null };
 IDB.open = () => IDB.db || (IDB.db = new Promise((res, rej) => {
   if (typeof indexedDB === 'undefined') return rej(new Error('no IndexedDB'));
@@ -5249,29 +5822,101 @@ IDB.open = () => IDB.db || (IDB.db = new Promise((res, rej) => {
   r.onupgradeneeded = () => { r.result.createObjectStore('files'); };
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 }));
-J.saveSong = async (file) => {
+
+J.hashBuffer = async (buffer) => {
+  try {
+    if (typeof crypto !== 'undefined' && crypto.subtle) {
+      const hashBuf = await crypto.subtle.digest('SHA-256', buffer);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) {}
+  let h = 0; const bytes = new Uint8Array(buffer);
+  for (let i = 0; i < bytes.length; i += 64) h = ((h << 5) - h + bytes[i]) | 0;
+  return 'fb_' + Math.abs(h);
+};
+
+J.hashString = async (str) => {
+  const enc = new TextEncoder().encode(str);
+  return J.hashBuffer(enc);
+};
+
+J.saveSong = async (file, projectId) => {
+  let savedServer = false;
+  if (projectId) {
+    try {
+      const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/audio`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': file.type || 'audio/mpeg',
+          'X-Audio-Filename': encodeURIComponent(file.name || 'song.mp3')
+        },
+        body: file
+      });
+      if (res.ok) savedServer = true;
+    } catch (e) {}
+  }
   try {
     const db = await IDB.open(), data = await file.arrayBuffer();
-    await new Promise((res, rej) => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put({ name: file.name, type: file.type, data }, 'song'); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+    await new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').put({ name: file.name, type: file.type, data }, 'song');
+      tx.oncomplete = res;
+      tx.onerror = () => rej(tx.error);
+    });
     return true;
-  } catch (e) { return false; }
+  } catch (e) {
+    return savedServer;
+  }
 };
-J.loadSong = async () => {
+
+J.loadSong = async (projectId, expectedName) => {
+  if (projectId) {
+    try {
+      const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/audio`);
+      if (res.ok) {
+        const blob = await res.blob();
+        if (blob && blob.size > 0) {
+          return new File([blob], expectedName || 'song.mp3', { type: blob.type || 'audio/mpeg' });
+        }
+      }
+    } catch (e) {}
+  }
   try {
     const db = await IDB.open();
-    const rec = await new Promise((res, rej) => { const tx = db.transaction('files', 'readonly'); const q = tx.objectStore('files').get('song'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+    const rec = await new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readonly');
+      const q = tx.objectStore('files').get('song');
+      q.onsuccess = () => res(q.result);
+      q.onerror = () => rej(q.error);
+    });
     if (!rec || !rec.data) return null;
     return new File([rec.data], rec.name || 'song', { type: rec.type || '' });
-  } catch (e) { return null; }
+  } catch (e) {
+    return null;
+  }
 };
+
 J.saveFontData = async (key, data) => {
   try { const db = await IDB.open(); await new Promise((res, rej) => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put({ data }, 'font:' + key); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); return true; } catch (e) { return false; }
 };
 J.loadFontData = async (key) => {
   try { const db = await IDB.open(); const rec = await new Promise((res, rej) => { const tx = db.transaction('files', 'readonly'); const q = tx.objectStore('files').get('font:' + key); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); return rec && rec.data ? rec.data : null; } catch (e) { return null; }
 };
-J.forgetSong = async () => {
-  try { const db = await IDB.open(); await new Promise(res => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').delete('song'); tx.oncomplete = res; tx.onerror = res; }); } catch (e) {}
+J.forgetSong = async (projectId) => {
+  if (projectId) {
+    try {
+      await fetch(`/api/projects/${encodeURIComponent(projectId)}/audio`, { method: 'DELETE' });
+    } catch (e) {}
+  }
+  try {
+    const db = await IDB.open();
+    await new Promise(res => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').delete('song');
+      tx.oncomplete = res;
+      tx.onerror = res;
+    });
+  } catch (e) {}
 };
 
 /* rebuild a beat grid from a user BPM + first-beat offset */
@@ -5280,6 +5925,207 @@ J.beatGrid = (bpm, offset, duration) => {
   const p = 60 / bpm;
   for (let t = offset; t < duration + 0.01; t += p) if (t >= 0) out.push(+t.toFixed(4));
   return out;
+};
+
+/* Deterministic procedural demo audio track (chill synth beat) when no user song is loaded */
+let demoCache = null;
+J.createDemoAudio = (duration = 20.62, bpm = 120) => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  const targetDur = Math.max(duration > 0 ? duration : 20.62, 5);
+  const targetBpm = bpm > 0 ? bpm : 120;
+  const roundedDur = Math.round(targetDur * 10) / 10;
+  const roundedBpm = Math.round(targetBpm);
+  if (demoCache && Math.abs(demoCache.duration - roundedDur) < 0.2 && demoCache.bpm === roundedBpm) {
+    return demoCache;
+  }
+
+  const ac = new AC();
+  const sr = ac.sampleRate || 44100;
+  const dur = roundedDur;
+  const N = Math.max(1, Math.round(dur * sr));
+  const buf = ac.createBuffer(2, N, sr);
+  try { ac.close(); } catch (e) {}
+
+  const left = buf.getChannelData(0);
+  const right = buf.getChannelData(1);
+
+  // Deterministic LCG random generator (avoids Math.random)
+  let seed = 123456789;
+  const lcg = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return (seed / 4294967296) * 2 - 1;
+  };
+
+  const beatSec = 60 / targetBpm;
+  const barSec = beatSec * 4;
+
+  // Chord progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7 (chill lo-fi vibe)
+  const chords = [
+    { root: 87.31, notes: [174.61, 220.00, 261.63, 329.63] }, // Fmaj7
+    { root: 82.41, notes: [164.81, 196.00, 246.94, 293.66] }, // Em7
+    { root: 73.42, notes: [146.83, 174.61, 220.00, 261.63] }, // Dm7
+    { root: 65.41, notes: [130.81, 164.81, 196.00, 246.94] }  // Cmaj7
+  ];
+
+  const twoPi = Math.PI * 2;
+  const twoPiOverSr = twoPi / sr;
+
+  // 1. Synthesize chords and bass
+  const numBars = Math.ceil(dur / barSec);
+  for (let bar = 0; bar < numBars; bar++) {
+    const chord = chords[bar % chords.length];
+    const tBarStart = bar * barSec;
+    const barLen = Math.min(barSec, dur - tBarStart);
+    if (barLen <= 0) break;
+
+    const iStart = Math.round(tBarStart * sr);
+    const iEnd = Math.min(N, Math.round((tBarStart + barLen) * sr));
+    const bassPhaseInc = chord.root * twoPiOverSr;
+    const notePhaseIncs = chord.notes.map(f => f * twoPiOverSr);
+    const nLen = iEnd - iStart;
+
+    let bassPh = 0;
+    const notePhs = new Float64Array(chord.notes.length);
+
+    for (let i = 0; i < nLen; i++) {
+      const t = i / sr;
+      const env = (t < 0.08 ? t / 0.08 : 1) * Math.max(0, 1 - (t / barSec) * 0.7);
+      const bassVal = Math.sin(bassPh) * 0.18 * env;
+      bassPh += bassPhaseInc;
+
+      let chordL = 0, chordR = 0;
+      for (let c = 0; c < 4; c++) {
+        const v = Math.sin(notePhs[c]) * 0.045 * env;
+        notePhs[c] += notePhaseIncs[c];
+        const pan = c * 0.13 + 0.3;
+        chordL += v * (1 - pan);
+        chordR += v * pan;
+      }
+      const idx = iStart + i;
+      left[idx] += bassVal * 0.7 + chordL;
+      right[idx] += bassVal * 0.7 + chordR;
+    }
+  }
+
+  // 2. Synthesize drums (Kick, Snare, Hi-hat)
+  const numBeats = Math.ceil(dur / beatSec);
+  for (let b = 0; b < numBeats; b++) {
+    const tBeat = b * beatSec;
+    if (tBeat >= dur) break;
+    const beatInBar = b % 4;
+
+    // Kick on beat 0 and beat 2
+    if (beatInBar === 0 || beatInBar === 2) {
+      const kickDur = 0.18;
+      const kSamples = Math.min(Math.round(kickDur * sr), N - Math.round(tBeat * sr));
+      const iStart = Math.round(tBeat * sr);
+      for (let k = 0; k < kSamples; k++) {
+        const t = k / sr;
+        const f = 45 + 95 * Math.exp(-t * 28);
+        const a = Math.exp(-t * 16) * 0.32;
+        const val = Math.sin(twoPi * f * t) * a;
+        left[iStart + k] += val;
+        right[iStart + k] += val;
+      }
+    }
+
+    // Snare on beat 1 and beat 3
+    if (beatInBar === 1 || beatInBar === 3) {
+      const snareDur = 0.15;
+      const sSamples = Math.min(Math.round(snareDur * sr), N - Math.round(tBeat * sr));
+      const iStart = Math.round(tBeat * sr);
+      for (let s = 0; s < sSamples; s++) {
+        const t = s / sr;
+        const noise = lcg();
+        const tone = Math.sin(twoPi * 185 * t);
+        const a = Math.exp(-t * 22) * 0.18;
+        const val = (noise * 0.65 + tone * 0.35) * a;
+        left[iStart + s] += val;
+        right[iStart + s] += val;
+      }
+    }
+
+    // Hi-hat on 8th notes
+    for (let h = 0; h < 2; h++) {
+      const tHat = tBeat + h * (beatSec / 2);
+      if (tHat >= dur) break;
+      const hatDur = 0.04;
+      const hSamples = Math.min(Math.round(hatDur * sr), N - Math.round(tHat * sr));
+      const iStart = Math.round(tHat * sr);
+      const hatVol = (h === 0 ? 0.07 : 0.04);
+      for (let j = 0; j < hSamples; j++) {
+        const t = j / sr;
+        const noise = lcg();
+        const a = Math.exp(-t * 80) * hatVol;
+        const val = noise * a;
+        left[iStart + j] += val * 0.8;
+        right[iStart + j] += val * 0.9;
+      }
+    }
+  }
+
+  // 3. Normalize & soft clip
+  let peakVal = 0;
+  for (let i = 0; i < N; i++) {
+    const al = Math.abs(left[i]), ar = Math.abs(right[i]);
+    if (al > peakVal) peakVal = al;
+    if (ar > peakVal) peakVal = ar;
+  }
+  const gain = peakVal > 0.65 ? 0.65 / peakVal : 0.85;
+  for (let i = 0; i < N; i++) {
+    left[i] = Math.tanh(left[i] * gain);
+    right[i] = Math.tanh(right[i] * gain);
+  }
+
+  // 4. Generate beats
+  const beats = [];
+  for (let t = 0; t < dur + 0.01; t += beatSec) {
+    beats.push(+t.toFixed(4));
+  }
+
+  // 5. Energy envelope (50Hz)
+  const rate = 50, hop = Math.round(sr / rate), numFrames = Math.floor(N / hop);
+  const energy = new Float32Array(numFrames);
+  for (let f = 0; f < numFrames; f++) {
+    let sum = 0;
+    const start = f * hop, end = Math.min(N, (f + 1) * hop);
+    for (let i = start; i < end; i++) {
+      const m = (left[i] + right[i]) * 0.5;
+      sum += m * m;
+    }
+    energy[f] = Math.sqrt(sum / hop);
+  }
+  const sorted = Array.from(energy).sort((a, b) => a - b);
+  const p95 = sorted[Math.floor(sorted.length * 0.95)] || 0.1;
+  const energyN = new Float32Array(numFrames);
+  for (let f = 0; f < numFrames; f++) energyN[f] = Math.min(1, energy[f] / p95);
+
+  // 6. Waveform peaks (1600 bins)
+  const bins = 1600, peaks = new Float32Array(bins), per = Math.max(1, Math.floor(N / bins));
+  for (let b = 0; b < bins; b++) {
+    let m = 0;
+    for (let i = b * per, end = Math.min(N, (b + 1) * per); i < end; i += 4) {
+      const v = Math.abs((left[i] + right[i]) * 0.5);
+      if (v > m) m = v;
+    }
+    peaks[b] = m;
+  }
+
+  const res = {
+    name: 'Demo Soundtrack',
+    isDemo: true,
+    duration: dur,
+    sampleRate: sr,
+    buffer: buf,
+    bpm: targetBpm,
+    beats: beats,
+    energy: energyN,
+    energyRate: rate,
+    peaks: peaks
+  };
+  demoCache = res;
+  return res;
 };
 })();
 
@@ -36288,15 +37134,30 @@ if (!document.getElementById('app')) return;          // engine-only pages (test
 const $ = id => document.getElementById(id);
 const LS_KEY = 'jizura.project.v1';
 const HUD_CHARS = '0123456789:./-_()【】、No.LYRICRECUNTITLEDXYlinebpminterlude—─／ ';
-const ICON = {
-  dice: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="5.5" cy="5.5" r="1" fill="currentColor"/><circle cx="10.5" cy="10.5" r="1" fill="currentColor"/><circle cx="10.5" cy="5.5" r="1" fill="currentColor"/><circle cx="5.5" cy="10.5" r="1" fill="currentColor"/></svg>',
-  lock: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>',
-  pen: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12z"/><path d="M9.5 4l2.5 2.5"/></svg>',
-  tap: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.2" fill="currentColor"/><circle cx="8" cy="8" r="5.5"/></svg>',
-  range: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3v10M13 3v10"/><path d="M5.5 8h5M8.5 5.5L11 8l-2.5 2.5"/></svg>',
-};
+const ICON = (J.ICON = {
+  dice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01M8 8h.01M8 16h.01M16 16h.01M12 12h.01"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></svg>',
+  tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></svg>',
+  range: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12H3m8 6l6-6l-6-6m10-1v14"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></svg>',
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18l-6-6l6-6"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18l6-6l-6-6"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7v14"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>',
+  zoomIn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M11 8v6m-3-3h6"/></svg>',
+  zoomOut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21l-4.35-4.35M8 11h6"/></svg>',
+  help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01"/></svg>',
+});
 
-const S = { project: null, plan: null, audio: null, renderer: new J.Renderer(), playing: false, t: 0, t0: 0, loop: 'all', loopHold: null, need: true, exporting: null, tap: null, slow: false, lineEls: [], curLine: -2 };
+const S = { project: null, plan: null, audio: null, renderer: new J.Renderer(), playing: false, t: 0, t0: 0, loop: 'all', loopHold: null, need: true, exporting: null, tap: null, slow: false, lineEls: [], curLine: -2, projectId: null, serverOnline: false, saveStatus: 'saved', projectList: [] };
 const LOOP_CYCLE = ['all', 'line', 'cut', false];
 const LOOP_COPY = {
   all:  { ja: '循環', en: 'Loop', titleJa: '重複播放整首', titleEn: 'Loop the whole piece' },
@@ -36351,21 +37212,51 @@ function syncLoopBtn() {
 /* WebAudio player (works inside sandboxed pages where blob media may be blocked) */
 const AP = {
   ctx: null, src: null, startAt: 0, base: 0, rate: 1, gain: null, vol: 0.8, muted: false,
+  ensureContext() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  },
   play(buffer, offset, rate = 1) {
-    if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (!buffer) return;
+    this.ensureContext();
     this.stop();
-    if (!this.gain) { this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); this.applyVol(); }
-    const s = this.ctx.createBufferSource(); s.buffer = buffer; s.connect(this.gain);
-    const off = Math.max(0, Math.min(offset, buffer.duration - 0.01));
-    this.rate = rate > 0 ? rate : 1; s.playbackRate.value = this.rate;
-    s.start(0, off); this.src = s; this.startAt = this.ctx.currentTime; this.base = off;
+    if (!this.gain && this.ctx) {
+      this.gain = this.ctx.createGain();
+      this.gain.connect(this.ctx.destination);
+    }
+    this.applyVol();
+    if (!this.ctx) return;
+    const s = this.ctx.createBufferSource();
+    s.buffer = buffer;
+    if (this.gain) s.connect(this.gain);
+    const off = Math.max(0, Math.min(offset, Math.max(0, (buffer.duration || 1) - 0.01)));
+    this.rate = rate > 0 ? rate : 1;
+    s.playbackRate.value = this.rate;
+    s.start(0, off);
+    this.src = s;
+    this.startAt = this.ctx.currentTime;
+    this.base = off;
   },
   stop() { if (this.src) { try { this.src.stop(); } catch (e) {} try { this.src.disconnect(); } catch (e) {} this.src = null; } },
   time() { return this.ctx ? this.base + (this.ctx.currentTime - this.startAt) * this.rate : 0; },
   /* preview volume only (exports keep the original level) */
   setVol(v, muted) { if (v != null) this.vol = Math.max(0, Math.min(1, v)); if (muted != null) this.muted = !!muted; this.applyVol(); },
-  applyVol() { if (!this.gain) return; const v = this.muted ? 0 : this.vol * this.vol; try { this.gain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.015); } catch (e) { this.gain.gain.value = v; } },
+  applyVol() {
+    if (!this.gain || !this.ctx) return;
+    const v = this.muted ? 0 : this.vol * this.vol;
+    try {
+      this.gain.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.gain.gain.setValueAtTime(v, this.ctx.currentTime);
+    } catch (e) {
+      try { this.gain.gain.value = v; } catch (e2) {}
+    }
+  },
 };
 /* プレビュー音量: remembered per browser */
 function initVolume() {
@@ -36378,6 +37269,26 @@ function initVolume() {
   AP.setVol(v, m); show();
   el.addEventListener('input', () => { AP.setVol(el.value / 100, false); show(); save(); });
   mb.addEventListener('click', () => { AP.setVol(null, !AP.muted); show(); save(); });
+}
+
+function getDemoAudioLabel(bpm) {
+  const isVi = document.documentElement.lang === 'vi' || (typeof J !== 'undefined' && J.lang === 'vi');
+  const isEn = document.documentElement.lang === 'en' || (typeof J !== 'undefined' && J.lang === 'en');
+  if (isVi) return `Nhạc mẫu demo (${bpm || 120} BPM) · Chọn tệp để đổi nhạc`;
+  if (isEn) return `Demo soundtrack (${bpm || 120} BPM) · Choose a file to change song`;
+  return `デモ音源（${bpm || 120} BPM）· ファイルを選択して曲を変更`;
+}
+
+function initDemoAudio() {
+  if (S.audio && !S.audio.isDemo) return;
+  if (!J.createDemoAudio) return;
+  const dur = S.plan && S.plan.duration ? S.plan.duration : 20.62;
+  const bpm = S.project && S.project.timing && S.project.timing.bpm > 0 ? S.project.timing.bpm : 120;
+  S.audio = J.createDemoAudio(dur, bpm);
+  const el = $('audioName');
+  if (el) {
+    el.textContent = getDemoAudioLabel(S.audio ? S.audio.bpm : bpm);
+  }
 }
 
 /* ---------------- project persistence ---------------- */
@@ -36429,17 +37340,386 @@ function setBadges(d) {
   return (d && d.extra ? '<span class="set-badge ex" title="首次公開版之後新增">新增</span>' : '') + (d && d.wa ? '<span class="set-badge" title="和風效果">和</span>' : '')
     + (d && d.set && SET_UI[d.set] ? `<span class="set-badge set-${d.set}" title="${SET_UI[d.set].name}">${SET_UI[d.set].badge}</span>` : '');
 }
+function updateSyncIndicator(status) {
+  const el = $('syncIndicator');
+  if (!el) return;
+  el.className = 'sync-dot ' + status;
+  const isVi = document.documentElement.lang === 'vi';
+  if (status === 'synced') {
+    el.title = isVi ? 'Đã lưu vào SQLite' : (isEn() ? 'Saved to SQLite' : 'SQLite に保存済み');
+  } else if (status === 'saving') {
+    el.title = isVi ? 'Đang lưu...' : (isEn() ? 'Saving...' : '保存中…');
+  } else if (status === 'offline') {
+    el.title = isVi ? 'Ngoại tuyến (Trình duyệt)' : (isEn() ? 'Offline (Browser)' : 'オフライン（ブラウザ内）');
+  }
+}
+
+function updateProjHeaderButton() {
+  const btn = $('btnProjects');
+  if (!btn) return;
+  const btnText = btn.querySelector('.btn-text');
+  if (!btnText) return;
+  const isVi = document.documentElement.lang === 'vi';
+  const title = (S.project && (S.project.title || S.project.songTitle) && (S.project.title || S.project.songTitle).trim()) || '';
+  btnText.textContent = title ? (title.length > 20 ? title.slice(0, 18) + '…' : title) : (isVi ? 'Chọn dự án…' : (isEn() ? 'Select…' : '選択…'));
+  if (title) {
+    btn.title = isVi ? `Dự án: "${title}" (Bấm để đổi hoặc quản lý dự án SQLite)` : (isEn() ? `Project: "${title}" (Click to switch or manage)` : `プロジェクト: 「${title}」（クリックで切り替え、管理）`);
+  }
+}
+
 function loadLocal() { try { const s = localStorage.getItem(LS_KEY); if (s) return mergeProject(JSON.parse(s)); } catch (e) {} return mergeProject(null); }
 let saveTimer = 0;
 function autosave() { clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 700); }
-function flushSave() { clearTimeout(saveTimer); try { localStorage.setItem(LS_KEY, JSON.stringify(S.project)); } catch (e) {} }
+function flushSave() {
+  clearTimeout(saveTimer);
+  if (!S.project) return;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S.project)); } catch (e) {}
+
+  if (S.serverOnline && S.projectId) {
+    updateSyncIndicator('saving');
+    const payload = {
+      id: S.projectId,
+      title: S.project.title || '',
+      artist: S.project.artist || '',
+      audio_name: S.project.audioName || '',
+      duration: S.audio ? S.audio.duration : 0,
+      bpm: (S.project.timing && S.project.timing.bpm) || 0,
+      lyrics: S.project.lyrics || '',
+      data: S.project
+    };
+    fetch('/api/projects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(res => {
+      if (res.ok) {
+        updateSyncIndicator('synced');
+      } else {
+        updateSyncIndicator('offline');
+      }
+    }).catch(() => {
+      updateSyncIndicator('offline');
+    });
+  } else {
+    updateSyncIndicator('offline');
+  }
+}
 window.addEventListener('pagehide', () => { if (S.project) flushSave(); });
+
+function openProjectManager() {
+  const dlg = $('projectDlg');
+  if (!dlg) return;
+  if (typeof dlg.showModal === 'function') {
+    if (!dlg.open) dlg.showModal();
+  } else {
+    dlg.setAttribute('open', '');
+  }
+  const searchInput = $('projSearchInput');
+  if (searchInput) searchInput.value = '';
+  loadAndRenderProjects('');
+}
+
+async function loadAndRenderProjects(filter) {
+  const loadingEl = $('projectListLoading');
+  const itemsEl = $('projectListItems');
+  const dbStatusEl = $('projDbStatus');
+  if (loadingEl) loadingEl.hidden = false;
+  if (itemsEl) itemsEl.innerHTML = '';
+
+  const isVi = document.documentElement.lang === 'vi';
+  if (!S.serverOnline) {
+    if (loadingEl) {
+      loadingEl.textContent = isVi ? 'Server cục bộ đang ngoại tuyến. Dữ liệu đang lưu tạm trong trình duyệt.' : (isEn() ? 'Local server is offline. Running in browser offline mode.' : 'ローカルサーバーがオフラインです。ブラウザ内に一時保存されています。');
+      loadingEl.hidden = false;
+    }
+    if (dbStatusEl) dbStatusEl.textContent = isVi ? 'Ngoại tuyến (localStorage)' : 'Offline (localStorage)';
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/projects');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const list = await res.json();
+    S.projectList = list;
+    if (dbStatusEl) dbStatusEl.textContent = `SQLite: data/jizura.db (${list.length} ${isVi ? 'dự án' : (isEn() ? 'projects' : '件')})`;
+    renderProjectList(filter);
+  } catch (err) {
+    if (loadingEl) {
+      loadingEl.textContent = (isVi ? 'Không thể tải danh sách dự án: ' : 'プロジェクト一覧を取得できませんでした: ') + err.message;
+      loadingEl.hidden = false;
+    }
+  }
+}
+
+function renderProjectList(filter) {
+  const loadingEl = $('projectListLoading');
+  const itemsEl = $('projectListItems');
+  if (!itemsEl) return;
+  itemsEl.innerHTML = '';
+
+  const isVi = document.documentElement.lang === 'vi';
+  let list = S.projectList || [];
+  if (filter && filter.trim()) {
+    const q = filter.trim().toLowerCase();
+    list = list.filter(p => (p.title && p.title.toLowerCase().includes(q)) || (p.artist && p.artist.toLowerCase().includes(q)));
+  }
+
+  if (loadingEl) loadingEl.hidden = list.length > 0;
+  if (list.length === 0) {
+    if (loadingEl) {
+      loadingEl.textContent = isVi ? 'Chưa có dự án nào phù hợp.' : (isEn() ? 'No projects found.' : 'プロジェクトが見つかりません。');
+      loadingEl.hidden = false;
+    }
+    return;
+  }
+
+  for (const p of list) {
+    const row = document.createElement('div');
+    row.className = 'proj-item' + (p.id === S.projectId ? ' active' : '');
+
+    const safeTitle = (p.title || (isVi ? 'Chưa đặt tên' : (isEn() ? 'Untitled' : '名称未設定'))).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const safeArtist = (p.artist || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const isActive = p.id === S.projectId;
+    const activeBadge = isActive ? `<span class="proj-badge-active">${isVi ? 'Đang mở' : (isEn() ? 'Active' : '編集中')}</span>` : '';
+    const audioBadge = p.has_audio ? `<span class="proj-badge-audio">${ICON.music} ${isVi ? 'Nhạc' : 'Audio'}</span>` : '';
+    const metaArtist = safeArtist ? `<span>${safeArtist}</span> • ` : '';
+    const updatedStr = p.updated_at ? p.updated_at.split(' ')[0] : '';
+
+    row.innerHTML = `
+      <div class="proj-info" data-id="${p.id}">
+        <div class="proj-title-row">
+          <span class="proj-title">${safeTitle}</span>
+          ${activeBadge}
+          ${audioBadge}
+        </div>
+        <div class="proj-meta">
+          ${metaArtist}
+          <span>${updatedStr}</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <button type="button" class="ghost small btn-switch-proj" data-id="${p.id}" ${isActive ? 'disabled' : ''}>${isVi ? 'Mở' : (isEn() ? 'Open' : '開く')}</button>
+        <button type="button" class="ghost small btn-dup-proj" data-id="${p.id}" title="${isVi ? 'Nhân bản dự án này' : (isEn() ? 'Duplicate' : '複製')}">${ICON.copy}</button>
+        <button type="button" class="ghost small danger btn-del-proj" data-id="${p.id}" title="${isVi ? 'Xóa dự án' : (isEn() ? 'Delete' : '削除')}">${ICON.trash}</button>
+      </div>
+    `;
+
+    const doSwitch = () => { if (p.id !== S.projectId) switchProject(p.id); else { const d = $('projectDlg'); if (d) d.close(); } };
+    row.querySelector('.proj-info').addEventListener('click', doSwitch);
+    row.querySelector('.btn-switch-proj').addEventListener('click', doSwitch);
+
+    row.querySelector('.btn-dup-proj').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      try {
+        const dRes = await fetch(`/api/projects/${encodeURIComponent(p.id)}/duplicate`, { method: 'POST', body: '{}' });
+        if (dRes.ok) {
+          const dData = await dRes.json();
+          toast(isVi ? `Đã nhân bản: ${dData.title}` : `複製しました: ${dData.title}`);
+          await loadAndRenderProjects($('projSearchInput') ? $('projSearchInput').value : '');
+        }
+      } catch (err) {
+        toast((isVi ? 'Nhân bản thất bại: ' : '複製に失敗しました: ') + err.message);
+      }
+    });
+
+    row.querySelector('.btn-del-proj').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const msg = isVi ? `Bạn có chắc muốn xóa dự án "${p.title || 'này'}" không? Không thể hoàn tác.` : `プロジェクト「${p.title || 'これ'}」を削除しますか？ 元に戻すことはできません。`;
+      if (!window.confirm(msg)) return;
+      try {
+        const delRes = await fetch(`/api/projects/${encodeURIComponent(p.id)}`, { method: 'DELETE' });
+        if (delRes.ok) {
+          toast(isVi ? 'Đã xóa dự án.' : 'プロジェクトを削除しました。');
+          if (p.id === S.projectId) {
+            const other = S.projectList.find(x => x.id !== p.id);
+            if (other) {
+              await switchProject(other.id);
+            } else {
+              await createNewProject();
+            }
+          } else {
+            await loadAndRenderProjects($('projSearchInput') ? $('projSearchInput').value : '');
+          }
+        }
+      } catch (err) {
+        toast((isVi ? 'Xóa thất bại: ' : '削除に失敗しました: ') + err.message);
+      }
+    });
+
+    itemsEl.appendChild(row);
+  }
+}
+
+async function switchProject(projectId) {
+  if (S.tap) stopTap();
+  pause();
+
+  const isVi = document.documentElement.lang === 'vi';
+  try {
+    const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data.project) throw new Error('Invalid project data');
+
+    S.projectId = projectId;
+    try { localStorage.setItem('jizura.currentProjectId', projectId); } catch (e) {}
+
+    S.project = mergeProject(data.project);
+    ED.undo = []; ED.redo = []; H.list = []; H.i = -1;
+
+    syncUI();
+    replan();
+    restoreFonts();
+    commit();
+    updateEditBtns();
+    updateProjHeaderButton();
+
+    if (S.project.audioName) {
+      const f = await J.loadSong(S.projectId, S.project.audioName);
+      if (f) {
+        await loadAudioFile(f, true);
+      } else {
+        S.audio = null;
+        initDemoAudio();
+      }
+    } else {
+      S.audio = null;
+      initDemoAudio();
+    }
+
+    const dlg = $('projectDlg');
+    if (dlg && dlg.open) dlg.close();
+
+    toast((isVi ? 'Đã mở dự án: ' : 'プロジェクトを開きました: ') + (S.project.title || 'Untitled'));
+  } catch (err) {
+    toast((isVi ? 'Không thể mở dự án: ' : 'プロジェクトを開けませんでした: ') + err.message);
+  }
+}
+
+async function createNewProject() {
+  const isVi = document.documentElement.lang === 'vi';
+  const newId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'proj_' + Date.now();
+  const def = mergeProject(null);
+  def.title = isVi ? 'Dự án mới' : (isEn() ? 'New Project' : '新規プロジェクト');
+  def.artist = '';
+  def.lyrics = isVi ? 'Tôi vẫn nhớ/màu bình minh\nTiếng nói tan dần vang xa\nNày, còn kịp không?\nKhông thể kết thúc trong trạng thái *trong suốt*!' : '夜明けの色を/覚えてる\n薄れてく声は遠く\nねえ まだ間に合う？\n*透明*のままじゃ終われない';
+  def.audioName = '';
+
+  if (S.serverOnline) {
+    try {
+      const res = await fetch('/api/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: newId,
+          title: def.title,
+          artist: '',
+          audio_name: '',
+          lyrics: def.lyrics,
+          data: def
+        })
+      });
+      if (res.ok) {
+        await switchProject(newId);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  S.projectId = newId;
+  S.project = def;
+  ED.undo = []; ED.redo = []; H.list = []; H.i = -1;
+  S.audio = null;
+  initDemoAudio();
+  syncUI(); replan(); restoreFonts(); commit(); updateEditBtns(); updateProjHeaderButton(); flushSave();
+  const dlg = $('projectDlg');
+  if (dlg && dlg.open) dlg.close();
+  toast(isVi ? 'Đã tạo dự án mới.' : '新規プロジェクトを作成しました。');
+}
+
+async function duplicateCurrentProject() {
+  if (!S.projectId || !S.serverOnline) {
+    const isVi = document.documentElement.lang === 'vi';
+    toast(isVi ? 'Vui lòng chạy server Studio để dùng tính năng nhân bản.' : '複製機能を使うには Studio サーバーを実行してください。');
+    return;
+  }
+  const isVi = document.documentElement.lang === 'vi';
+  try {
+    const res = await fetch(`/api/projects/${encodeURIComponent(S.projectId)}/duplicate`, { method: 'POST', body: '{}' });
+    if (res.ok) {
+      const data = await res.json();
+      toast(isVi ? `Đã nhân bản: ${data.title}` : `複製しました: ${data.title}`);
+      await switchProject(data.id);
+    }
+  } catch (err) {
+    toast((isVi ? 'Nhân bản thất bại: ' : '複製に失敗しました: ') + err.message);
+  }
+}
+
+async function initStudioStorage() {
+  try {
+    const sRes = await fetch('/api/status', { cache: 'no-store' });
+    if (sRes.ok) {
+      const sData = await sRes.json();
+      if (sData.status === 'ok') {
+        S.serverOnline = true;
+        updateSyncIndicator('synced');
+        const pRes = await fetch('/api/projects');
+        if (pRes.ok) {
+          const list = await pRes.json();
+          S.projectList = list;
+          let lastId = null;
+          try { lastId = localStorage.getItem('jizura.currentProjectId'); } catch (e) {}
+          let target = list.find(p => p.id === lastId);
+          if (!target && list.length > 0) target = list[0];
+
+          if (target) {
+            const fRes = await fetch(`/api/projects/${encodeURIComponent(target.id)}`);
+            if (fRes.ok) {
+              const full = await fRes.json();
+              if (full.project) {
+                S.projectId = target.id;
+                try { localStorage.setItem('jizura.currentProjectId', S.projectId); } catch (e) {}
+                S.project = mergeProject(full.project);
+                syncUI();
+                replan();
+                restoreFonts();
+                commit();
+                updateEditBtns();
+                updateProjHeaderButton();
+                if (J.loadSong && S.project.audioName && !S.audio) {
+                  J.loadSong(S.projectId, S.project.audioName).then(f => {
+                    if (f && f.name === S.project.audioName && !S.audio) loadAudioFile(f, true);
+                  });
+                }
+                return;
+              }
+            }
+          } else {
+            S.projectId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'p_' + Date.now();
+            try { localStorage.setItem('jizura.currentProjectId', S.projectId); } catch (e) {}
+            flushSave();
+            updateProjHeaderButton();
+          }
+        }
+      }
+    }
+  } catch (e) {
+    S.serverOnline = false;
+    updateSyncIndicator('offline');
+  }
+}
+
 
 /* ---------------- planning ---------------- */
 function audioLike() {
   const T = S.project.timing;
   if (S.audio) {
     const a = Object.assign({}, S.audio);
+    if (a.isDemo) {
+      a.duration = 0;
+    }
     if (T.bpm > 0) a.beats = J.beatGrid(T.bpm, T.beatOffset || 0, S.audio.duration);
     return a;
   }
@@ -36455,6 +37735,10 @@ function langNote() {
 }
 function replan() {
   S.plan = J.plan(S.project, audioLike());
+  if (S.audio && S.audio.isDemo && S.plan && S.plan.duration && Math.abs(S.audio.duration - S.plan.duration) > 0.5) {
+    const bpm = S.project && S.project.timing && S.project.timing.bpm > 0 ? S.project.timing.bpm : 120;
+    S.audio = J.createDemoAudio(S.plan.duration, bpm);
+  }
   // lines locked in older projects (seed only): take a snapshot now, so from here on they stay exactly as they are
   for (const [i, o] of Object.entries(S.project.overrides || {})) if (o && o.lock && !Array.isArray(o.lockedCuts)) { const snap = J.lineSnapshot(S.plan, +i); if (snap) o.lockedCuts = snap; }
   langNote();
@@ -36570,14 +37854,16 @@ function updateTimeUI() {
 // タップ同期の速さ (0.5× / 0.75×): only while tapping — the song's own time is what gets stored
 const playRate = () => (S.tap && S.tap.rate > 0 ? S.tap.rate : 1);
 function play() {
+  AP.ensureContext();
   refreshLoopHold();
+  if (!S.audio) initDemoAudio();
   if (S.audio) AP.play(S.audio.buffer, S.t, playRate());
   else S.t0 = performance.now() - S.t * 1000 / playRate();
-  S.playing = true; $('btnPlay').textContent = '❚❚'; $('btnPlay').setAttribute('aria-label', '暫停');
+  S.playing = true; $('btnPlay').innerHTML = ICON.pause; $('btnPlay').setAttribute('aria-label', '暫停');
 }
 function pause() {
   S.playing = false; AP.stop();
-  $('btnPlay').textContent = '▶'; $('btnPlay').setAttribute('aria-label', '播放'); S.need = true;
+  $('btnPlay').innerHTML = ICON.play; $('btnPlay').setAttribute('aria-label', '播放'); S.need = true;
 }
 function seek(t) {
   S.t = J.clamp(t, 0, Math.max(0, S.plan.duration - 1e-3));
@@ -37086,6 +38372,261 @@ function saveLrc() {
   const txt = J.lrcText(S.project, S.plan.lines, R ? { from: R.from, to: R.to, t0: r.t0 } : null);
   J.saveFile(baseName() + rangeSuffix() + '.lrc', new Blob([txt], { type: 'text/plain;charset=utf-8' }));
 }
+
+/* ---------------- AI Forced Alignment (Modal GPU) ---------------- */
+const AI_DEFAULT_URL = 'https://codevoicainay--jizura-forced-alignment-fastapi-app.us-east.modal.run';
+const AI_DEFAULT_LANG = 'vi';
+let aiAudioFile = null;
+let aiTriggerAfterLoad = false;
+let aiPendingRun = false;
+
+function getAiModalUrl() {
+  try {
+    const u = localStorage.getItem('jizura.aiApiUrl');
+    if (u && u.trim()) return u.trim().replace(/\/+$/, '');
+  } catch (e) {}
+  return AI_DEFAULT_URL;
+}
+
+function getAiModalLang() {
+  try {
+    const l = localStorage.getItem('jizura.aiApiLang');
+    if (l && l.trim()) return l.trim();
+  } catch (e) {}
+  return AI_DEFAULT_LANG;
+}
+
+function applyAiAlignment(data) {
+  if (S.tap || S.exporting) return 0;
+  const P = S.project;
+  const snap = JSON.parse(edSnap());
+  snap.ov = JSON.parse(JSON.stringify(P.overrides || {}));
+  snap.range = P.exportRange || null;
+  ED.undo.push(JSON.stringify(snap));
+  if (ED.undo.length > 60) ED.undo.shift();
+  ED.redo = [];
+  pause();
+
+  P.timing = P.timing || {};
+  P.timing.lineTimes = P.timing.lineTimes || {};
+  P.overrides = P.overrides || {};
+
+  let matched = 0;
+  const lines = data.lines || [];
+
+  for (let li = 0; li < lines.length; li++) {
+    const item = lines[li];
+    let targetIdx = -1;
+
+    // 1. Stable mapping theo source_line nếu có
+    if (item.source_line != null && S.plan && S.plan.lines) {
+      const targetLine = S.plan.lines.find(x => x.src === item.source_line);
+      if (targetLine) targetIdx = targetLine.index;
+    }
+    // 2. Fallback: match theo index hoặc li
+    if (targetIdx < 0) {
+      const idxCandidate = item.index != null ? item.index : (item.line_idx != null ? item.line_idx : li);
+      if (S.plan && S.plan.lines && idxCandidate < S.plan.lines.length) {
+        targetIdx = idxCandidate;
+      }
+    }
+
+    if (targetIdx < 0) continue;
+
+    if (item.start != null && isFinite(item.start)) {
+      const lineStart = +Number(item.start).toFixed(3);
+      P.timing.lineTimes[targetIdx] = lineStart;
+      matched++;
+
+      // Áp dụng cut times cho các nhát cắt "/"
+      if (Array.isArray(item.cuts) && item.cuts.length > 0) {
+        const curOv = S.project.overrides[targetIdx] || {};
+        const ct = Object.assign({}, curOv.cutTime || {});
+        for (let k = 0; k < item.cuts.length; k++) {
+          const cutObj = item.cuts[k];
+          const cutAbs = (typeof cutObj === 'object' && cutObj !== null) ? cutObj.time : cutObj;
+          if (cutAbs != null && isFinite(cutAbs)) {
+            const cutIdx = k + 1; // 1-indexed trong JIZURA
+            ct[cutIdx] = +Math.max(0, cutAbs - lineStart).toFixed(3);
+          }
+        }
+        if (Object.keys(ct).length) {
+          setOv(targetIdx, { cutTime: ct });
+        }
+      }
+    }
+  }
+
+  replan();
+  flushSave();
+  updateEditBtns();
+  seek(0);
+  return matched;
+}
+
+async function runAiAlignment() {
+  if (S.tap || S.exporting) return;
+  const isVi = (document.documentElement.lang || '').startsWith('vi');
+
+  // 1. Consent check
+  let consent = false;
+  try { consent = localStorage.getItem('jizura.aiConsent') === '1'; } catch (e) {}
+  if (!consent) {
+    aiPendingRun = true;
+    const dlg = $('aiConsentDlg');
+    if (dlg && dlg.showModal) dlg.showModal();
+    return;
+  }
+  aiPendingRun = false;
+
+  // 2. Lyrics check
+  const lyrics = (S.project.lyrics || $('lyrics').value || '').trim();
+  if (!lyrics) {
+    toast(isVi ? 'Vui lòng nhập lời bài hát trước khi bắt nhịp AI' : 'AI 同期の前に歌詞を入力してください');
+    $('lyrics').focus();
+    return;
+  }
+
+  // 3. Audio file resolution
+  let file = aiAudioFile;
+  if (!file && J.loadSong) {
+    try { file = await J.loadSong(S.projectId, S.project.audioName); } catch (e) {}
+    if (file) aiAudioFile = file;
+  }
+
+  if (!file) {
+    toast(isVi ? 'Vui lòng chọn file bài hát để AI bắt nhịp' : 'AI 同期用の曲ファイルを選択してください');
+    aiTriggerAfterLoad = true;
+    const af = $('audioFile');
+    if (af) af.click();
+    return;
+  }
+
+  const btn = $('btnAiAlign');
+  const oldHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `${ICON.zap} <span class="btn-text">${isVi ? 'Đang bắt nhịp...' : 'AI 同期中...'}</span>`;
+  }
+
+  // 4. Cache check (SQLite)
+  let audioHash = null, lyricsHash = null;
+  if (S.serverOnline && J.hashBuffer && J.hashString) {
+    try {
+      const buf = await file.arrayBuffer();
+      audioHash = await J.hashBuffer(buf);
+      lyricsHash = await J.hashString(lyrics.trim());
+      const cRes = await fetch('/api/ai_cache/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ audio_hash: audioHash, lyrics_hash: lyricsHash })
+      });
+      if (cRes.ok) {
+        const cData = await cRes.json();
+        if (cData && cData.found && cData.data) {
+          const matched = applyAiAlignment(cData.data);
+          toast(isVi ? `⚡ Đã nạp nhịp ${matched} câu hát từ bộ nhớ đệm SQLite (0s GPU)!` : `⚡ SQLite キャッシュから ${matched} 行のタイミングを適用しました！`);
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldHtml;
+          }
+          return;
+        }
+      }
+    } catch (cErr) {
+      console.warn('AI cache check error:', cErr);
+    }
+  }
+
+  toast(isVi ? 'Đang gửi âm thanh và lời lên Modal GPU để tách vocal & bắt nhịp...' : '音声を Modal GPU に送信してボーカル分離とタイミング同期を実行中…');
+
+  try {
+    const url = getAiModalUrl();
+    const lang = getAiModalLang();
+    const fd = new FormData();
+    fd.append('audio', file, file.name || 'song.mp3');
+    fd.append('lyrics', lyrics);
+    fd.append('language', lang);
+
+    const res = await fetch(`${url}/align`, {
+      method: 'POST',
+      body: fd,
+    });
+
+    if (!res.ok) {
+      let errDetail = '';
+      try {
+        const errJson = await res.json();
+        errDetail = errJson.detail || JSON.stringify(errJson);
+      } catch (e) {
+        errDetail = await res.text();
+      }
+      throw new Error(errDetail || `HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    if (!data || !data.success) {
+      throw new Error(data && data.detail ? data.detail : 'Phản hồi không hợp lệ từ máy chủ AI');
+    }
+
+    const matched = applyAiAlignment(data);
+
+    // Save to AI cache in SQLite
+    if (S.serverOnline && audioHash && lyricsHash) {
+      try {
+        fetch('/api/ai_cache/store', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ audio_hash: audioHash, lyrics_hash: lyricsHash, data })
+        });
+      } catch (e) {}
+    }
+
+    toast(isVi ? `Đã tự động bắt nhịp ${matched} câu hát bằng AI (Modal GPU)!` : `AI で ${matched} 行のタイミングを自動同期しました`);
+  } catch (err) {
+    console.error('AI Alignment error:', err);
+    toast((isVi ? 'Lỗi AI bắt nhịp: ' : 'AI 同期錯誤：') + (err.message || err));
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = oldHtml;
+    }
+  }
+}
+
+function openAiConfig() {
+  const dlg = $('aiConfigDlg');
+  if (!dlg) return;
+  const inpUrl = $('aiApiUrlInput');
+  const selLang = $('aiApiLangSelect');
+  if (inpUrl) inpUrl.value = getAiModalUrl();
+  if (selLang) selLang.value = getAiModalLang();
+  if (dlg.showModal) dlg.showModal();
+}
+
+function saveAiConfig() {
+  const isVi = (document.documentElement.lang || '').startsWith('vi');
+  const inpUrl = $('aiApiUrlInput');
+  const selLang = $('aiApiLangSelect');
+  try {
+    if (inpUrl && inpUrl.value.trim()) localStorage.setItem('jizura.aiApiUrl', inpUrl.value.trim());
+    if (selLang && selLang.value) localStorage.setItem('jizura.aiApiLang', selLang.value);
+  } catch (e) {}
+  toast(isVi ? 'Đã lưu cài đặt máy chủ AI' : 'AI サーバー設定を保存しました');
+}
+
+function resetAiConfig() {
+  const isVi = (document.documentElement.lang || '').startsWith('vi');
+  const inpUrl = $('aiApiUrlInput');
+  const selLang = $('aiApiLangSelect');
+  if (inpUrl) inpUrl.value = AI_DEFAULT_URL;
+  if (selLang) selLang.value = AI_DEFAULT_LANG;
+  try {
+    localStorage.removeItem('jizura.aiApiUrl');
+    localStorage.removeItem('jizura.aiApiLang');
+  } catch (e) {}
+  toast(isVi ? 'Đã khôi phục cài đặt AI mặc định' : 'AI 設定を初期値に戻しました');
+}
 // 歌詞を消す: lyrics + everything tied to line numbers (times, per-line settings, export range); undoable
 function clearLyrics() {
   if (S.tap || S.exporting) return;
@@ -37106,9 +38647,9 @@ async function resetAll() {
   pause();
   audioSeq++;                                  // a song still being analysed must not come back after the reset
   S.project = mergeProject(null); S.project.lyrics = '';
-  S.audio = null; if ($('audioFile')) $('audioFile').value = '';
+  S.audio = null; aiAudioFile = null; if ($('audioFile')) $('audioFile').value = '';
   if (J.forgetSong) await J.forgetSong();
-  $('audioName').textContent = audioNameDefault;
+  initDemoAudio();
   ED.undo = []; ED.redo = []; H.list = []; H.i = -1;
   TL.z = 1; TL.off = 0;
   $('lyrics').value = ''; fontKey = '';
@@ -37868,10 +39409,20 @@ function syncUI() {
   $('lyricLang').value = J.LANG_LABEL[S.project.lang] ? S.project.lang : 'auto'; langNote();
   document.querySelectorAll('.themeSel').forEach(el => { el.value = J.THEMES[S.project.themeId] ? S.project.themeId : ''; });
   renderFontRoles(); renderColors(); renderFx(); renderTech(); syncOut(); drawStyleGrid();
+  updateProjHeaderButton();
 }
 
 /* ---------------- wiring ---------------- */
 function bind() {
+  const btnProj = $('btnProjects');
+  if (btnProj) btnProj.addEventListener('click', openProjectManager);
+  const btnNewProj = $('btnNewProject');
+  if (btnNewProj) btnNewProj.addEventListener('click', createNewProject);
+  const btnDupProj = $('btnDupProject');
+  if (btnDupProj) btnDupProj.addEventListener('click', duplicateCurrentProject);
+  const searchProj = $('projSearchInput');
+  if (searchProj) searchProj.addEventListener('input', e => renderProjectList(e.target.value));
+
   $('lyrics').addEventListener('input', e => { S.project.lyrics = e.target.value; replanSoon(260); });
   $('lyricLang').addEventListener('change', e => {
     remember();
@@ -37879,7 +39430,7 @@ function bind() {
     const l = J.resolveLang(S.project);
     toast((S.project.lang === 'auto' ? '歌詞語言：自動偵測 → ' : '歌詞語言：') + J.LANG_LABEL[l]);
   });
-  $('songTitle').addEventListener('input', e => { S.project.title = e.target.value; replanSoon(300); });
+  $('songTitle').addEventListener('input', e => { S.project.title = e.target.value; updateProjHeaderButton(); replanSoon(300); });
   $('songArtist').addEventListener('input', e => { S.project.artist = e.target.value; replanSoon(300); });
   $('btnSyntax').addEventListener('click', e => { const s = $('syntax'); s.hidden = !s.hidden; e.target.setAttribute('aria-expanded', String(!s.hidden)); });
   $('bpm').addEventListener('change', e => { S.project.timing.bpm = Math.max(0, parseFloat(e.target.value) || 0); replan(); });
@@ -37887,8 +39438,30 @@ function bind() {
   $('lineScale').addEventListener('change', e => { S.project.timing.lineScale = J.clamp(parseFloat(e.target.value) || 1, 0.3, 4); replan(); });
   $('snap').addEventListener('change', e => { S.project.timing.snap = e.target.checked; replan(); });
   $('btnResetTimes').addEventListener('click', () => { S.project.timing.lineTimes = {}; replan(); });
-  $('audioFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) loadAudioFile(f); });
+  $('audioFile').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) {
+      const ok = await loadAudioFile(f);
+      if (ok && aiTriggerAfterLoad) {
+        aiTriggerAfterLoad = false;
+        runAiAlignment();
+      }
+    }
+  });
   $('btnTap').addEventListener('click', () => (S.tap ? stopTap() : startTap()));
+  const btnAiAlign = $('btnAiAlign');
+  if (btnAiAlign) btnAiAlign.addEventListener('click', runAiAlignment);
+  const btnAiConfig = $('btnAiConfig');
+  if (btnAiConfig) btnAiConfig.addEventListener('click', openAiConfig);
+  const btnSaveAiConfig = $('btnSaveAiConfig');
+  if (btnSaveAiConfig) btnSaveAiConfig.addEventListener('click', saveAiConfig);
+  const btnResetAiConfig = $('btnResetAiConfig');
+  if (btnResetAiConfig) btnResetAiConfig.addEventListener('click', resetAiConfig);
+  const btnConfirmAiConsent = $('btnConfirmAiConsent');
+  if (btnConfirmAiConsent) btnConfirmAiConsent.addEventListener('click', () => {
+    try { localStorage.setItem('jizura.aiConsent', '1'); } catch (e) {}
+    if (aiPendingRun) runAiAlignment();
+  });
   $('tapBtn').addEventListener('click', tapNow);
   $('tapRate').addEventListener('change', () => {
     saveTapOpts();
@@ -37899,7 +39472,7 @@ function bind() {
   });
   $('tapCount').addEventListener('change', () => { saveTapOpts(); $('tapBtn').focus(); });
   $('tapStop').addEventListener('click', () => { pause(); stopTap(); });
-  $('btnPlay').addEventListener('click', () => (S.playing ? pause() : play()));
+  $('btnPlay').addEventListener('click', () => { AP.ensureContext(); (S.playing ? pause() : play()); });
   const cutPickAuto = $('cutPickAuto'), cutPickClose = $('cutPickClose');
   if (cutPickClose) cutPickClose.addEventListener('click', () => { closeCutPick(); updateCutInfo(); });
   if (cutPickAuto) cutPickAuto.addEventListener('click', () => {
@@ -38099,19 +39672,89 @@ function bind() {
     if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !typing && !S.tap) { e.preventDefault(); edGo(e.shiftKey ? 1 : -1); return; }
     if ((e.ctrlKey || e.metaKey) && e.code === 'KeyY' && !typing && !S.tap) { e.preventDefault(); edGo(1); return; }
     if (typing || $('termsDlg').open || $('resetDlg').open) return;
-    if (e.code === 'Space') { e.preventDefault(); S.playing ? pause() : play(); }
+    if (e.code === 'Space') { e.preventDefault(); AP.ensureContext(); (S.playing ? pause() : play()); }
     else if (e.code === 'ArrowRight') seek(S.t + (e.shiftKey ? 1 : 1 / S.plan.fps));
     else if (e.code === 'ArrowLeft') seek(S.t - (e.shiftKey ? 1 : 1 / S.plan.fps));
     else if (e.code === 'KeyR' && !e.metaKey && !e.ctrlKey && !e.altKey && !S.exporting) { e.preventDefault(); omakase(); }
   });
   window.addEventListener('resize', () => { sizeViewport(); drawTimeline(); });
   if (window.ResizeObserver) new ResizeObserver(() => { sizeViewport(); drawTimeline(); }).observe($('viewport'));
+  initAppDrawer();
   bindFollow();
+}
+
+/* ---------------- App Drawer ---------------- */
+function initAppDrawer() {
+  const drawer = $('appDrawer');
+  const backdrop = $('drawerBackdrop');
+  const btnOpen = $('btnAppDrawer');
+  const btnClose = $('btnCloseDrawer');
+  if (!drawer || !btnOpen) return;
+
+  const openDrawer = () => {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    btnOpen.setAttribute('aria-expanded', 'true');
+    if (backdrop) {
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('open'));
+    }
+  };
+
+  const closeDrawer = () => {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    btnOpen.setAttribute('aria-expanded', 'false');
+    if (backdrop) {
+      backdrop.classList.remove('open');
+      setTimeout(() => {
+        if (!drawer.classList.contains('open')) backdrop.hidden = true;
+      }, 260);
+    }
+  };
+
+  btnOpen.addEventListener('click', e => {
+    e.stopPropagation();
+    if (drawer.classList.contains('open')) closeDrawer();
+    else openDrawer();
+  });
+
+  if (btnClose) btnClose.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      e.stopPropagation();
+      closeDrawer();
+    }
+  });
+
+  drawer.querySelectorAll('.drawer-item:not(.file)').forEach(el => {
+    el.addEventListener('click', () => {
+      setTimeout(closeDrawer, 120);
+    });
+  });
+
+  const btnProjDrawer = $('btnProjectsDrawer');
+  if (btnProjDrawer) {
+    btnProjDrawer.addEventListener('click', () => {
+      closeDrawer();
+      openProjectManager();
+    });
+  }
+
+  const fileProjInput = $('fileProject');
+  if (fileProjInput) {
+    fileProjInput.addEventListener('change', () => {
+      closeDrawer();
+    });
+  }
 }
 
 /* song file -> beat analysis (file input, or a host such as the After Effects panel) */
 let audioSeq = 0;
 async function loadAudioFile(f, restored) {
+  if (f && (f instanceof File || f instanceof Blob)) aiAudioFile = f;
   const my = ++audioSeq;                      // only the latest choice may win (an earlier, slower analysis is dropped)
   $('audioName').textContent = '分析中…';
   try {
@@ -38121,9 +39764,10 @@ async function loadAudioFile(f, restored) {
     S.audio = a;
     $('audioName').textContent = `${f.name}（${J.fmtTime(S.audio.duration)}、約${S.audio.bpm}BPM）` + (restored ? ' · 上次的歌曲' : '');
     S.project.audioName = f.name;
-    if (!restored && J.saveSong) J.saveSong(f);             // kept in this browser: a reload does not drop the song from exports
+    if (!restored && J.saveSong) J.saveSong(f, S.projectId);             // kept in SQLite Server (or fallback IDB)
     S.project.timing.snap = true;
     syncUI(); replan();
+    if (!restored) flushSave();
     return true;
   } catch (err) { if (my !== audioSeq) return false; $('audioName').textContent = '無法載入：' + err.message; S.audio = null; return false; }
 }
@@ -38203,6 +39847,7 @@ async function restoreFonts() {
 function boot() {
   S.project = loadLocal();
   bind(); initVolume(); syncUI(); syncLoopBtn(); replan();
+  initDemoAudio();
   restoreFonts();
   // first visit on a phone: スマホ mode
   let mode = window.matchMedia && window.matchMedia('(max-width: 760px)').matches ? 'mobile' : 'easy';
@@ -38216,12 +39861,13 @@ function boot() {
   if (c0) seek(c0.start + Math.min(c0.dur * 0.6, c0.inDur + 0.25));
   requestAnimationFrame(tick);
   // the song used last time (same name as the saved project's) comes back after a reload
-  if (J.loadSong && S.project.audioName) J.loadSong().then(f => { if (f && f.name === S.project.audioName && !S.audio) loadAudioFile(f, true); });
+  if (J.loadSong && S.project.audioName) J.loadSong(S.projectId, S.project.audioName).then(f => { if (f && f.name === S.project.audioName && !S.audio) loadAudioFile(f, true); });
+  initStudioStorage();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 J.ui = S;
 // hooks for hosts that embed the app (the After Effects CEP panel)
-J.uiApi = { toast, replan, syncUI, pause, seek, flushSave, loadAudioFile, restartPreview, exportRange, exportRangeLines };
+J.uiApi = { toast, replan, syncUI, pause, seek, flushSave, loadAudioFile, restartPreview, exportRange, exportRangeLines, applyAiAlignment, runAiAlignment, switchProject, createNewProject, duplicateCurrentProject, openProjectManager };
 })();
 
 </script>

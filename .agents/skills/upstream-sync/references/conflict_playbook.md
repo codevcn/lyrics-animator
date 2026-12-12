@@ -19,7 +19,7 @@ Use this playbook during **Step 4** whenever resolving Git conflicts or reviewin
   - `.bar`, `.brand .mark`, `.brand .tag, .brand .ver { display: none; }`, `.proj`, `.header-right`, `.app-drawer-btn`
   - `.icon-svg` & `.cutinfo` custom scrollbar/chip rules
   - Everything inside `/* ================= Project Manager & Studio UI ================= */` (`.proj-switcher-btn`, `.sync-dot`, `.project-modal`, `.proj-list`, `.app-drawer`, AI controls)
-- Audit any new upstream CSS rules against [DESIGN.md](../../../DESIGN.md): ensure dark palette compatibility, `border-radius <= 4px` (not pills), and `:focus-visible` `2px solid #16F4D4`.
+- Audit any new upstream CSS rules against [DESIGN.md](../../../../DESIGN.md): ensure dark palette compatibility, `border-radius <= 4px` (not pills), and `:focus-visible` `2px solid #16F4D4`.
 
 ### `src/12_ui.js`
 1. **Header Injection Marker**: Line 1-2 MUST remain `/* ============================================================\n   JIZURA — editor UI` so `build.py` finds it.

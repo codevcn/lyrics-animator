@@ -71,7 +71,7 @@ The script automatically:
 
 ### Step 4 — Semantic Resolution & Cross-File Audit
 
-Load [customization_map.md](./references/customization_map.md) and [conflict_playbook.md](references/conflict_playbook.md), then process **both**:
+Load [customization_map.md](./references/customization_map.md) and [conflict_playbook.md](./references/conflict_playbook.md), then process **both**:
 
 1. **Every conflicted file** (`<<<<<<<` markers) — weave upstream improvements cleanly into Studio structures without dropping Studio hooks.
 2. **Every cleanly-merged Zone D file and flagged Zone A trigger** — check for silent semantic breakage:
